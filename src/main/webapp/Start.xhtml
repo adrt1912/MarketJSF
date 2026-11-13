@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:h="jakarta.faces.html"
+ xmlns:f="jakarta.faces.core">
+<f:view>
+<head>
+<h:head><title>Mercado</title></h:head>
+</head>
+<body>
+<p>
+	<h2><h:outputText value="#{Start.opcion}"/></h2>
+	</p>
+	<p>
+	<h:commandButton value="#{Start.createSaleText}" action="#{Start.createSale}" />
+	</p>
+<p>
+	<h:commandButton value="#{Start.querySaleText}" action="#{Start.querySale}" />
+	</p>
+</body>
+</f:view>
+</html>
