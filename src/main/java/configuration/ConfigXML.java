@@ -1,6 +1,8 @@
 package configuration;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
 
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -75,8 +77,10 @@ public class ConfigXML {
 		
 		  try {
 			  DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
-			  DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
-			  Document doc = dBuilder.parse(new File(configFile));
+			  DocumentBuilder db = dbFactory.newDocumentBuilder();
+			  InputStream is = ConfigXML.class.getClassLoader().getResourceAsStream("config.xml");
+			  if (is == null) throw new FileNotFoundException("No se encontró config.xml en el classpath");
+			  Document doc = db.parse(is);		
 			  doc.getDocumentElement().normalize();
 
 			  NodeList list = doc.getElementsByTagName("config");

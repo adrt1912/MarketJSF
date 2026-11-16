@@ -1,5 +1,6 @@
 package web.bean;
 import java.io.Serializable;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import jakarta.enterprise.context.SessionScoped;
@@ -10,34 +11,39 @@ import jakarta.inject.Named;
 @SessionScoped
 public class StartBean implements Serializable{
 	
-	private String opcion=ResourceBundle.getBundle("Etiquetas").getString("MainGUI.SelectOption");
-	private String createSaleText=ResourceBundle.getBundle("Etiquetas").getString("MainGUI.CreateSale");
-	private String querySaleText=ResourceBundle.getBundle("Etiquetas").getString("MainGUI.QuerySales");
+
 
 	public String getopcion() {
-		return opcion;
+		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.SelectOption");
 	}
 
-	public void setopcion(String introFrase) {
-		this.opcion = introFrase;
-	}
 
 	public String getCreateSaleText() {
-		return createSaleText;
+		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.CreateSale");
 	}
 
-	public void setCreateSaleText(String createSaleText) {
-		this.createSaleText = createSaleText;
-	}
 
 	public String getQuerySaleText() {
-		return querySaleText;
+		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.QuerySales");
 	}
 
-	public void setQuerySaleText(String querySaleText) {
-		this.querySaleText = querySaleText;
+	public String querySale() {return "okQuery";}
+	public String createSale() {return "okCreate";}
+	
+	public String idiomaEspanol() {
+		Locale.setDefault(new Locale("es"));
+		return "idAct";
 	}
 	
-	public void querySale() {}
-	public void createSale() {}
+	
+	public String idiomaIngles() {
+		Locale.setDefault(new Locale("en"));
+		return "idAct";
+	}
+	
+	
+	public String idiomaEuskera() {
+		Locale.setDefault(new Locale("eus"));
+		return "idAct";
+	}
 }

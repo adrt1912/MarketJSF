@@ -7,15 +7,22 @@
 <h:head><title>Mercado</title></h:head>
 </head>
 <body>
-<p>
-	<h2><h:outputText value="#{Start.opcion}"/></h2>
+<h:form>
+	<p>
+		<h2><h:outputText value="#{Start.opcion}"/></h2>
 	</p>
 	<p>
-	<h:commandButton value="#{Start.createSaleText}" action="#{Start.createSale}" />
+		<h:commandButton value="#{Start.createSaleText}" action="#{Start.createSale}" />
 	</p>
-<p>
-	<h:commandButton value="#{Start.querySaleText}" action="#{Start.querySale}" />
+	<p>
+		<h:commandButton value="#{Start.querySaleText}" action="#{Start.querySale}" />
 	</p>
+	<p>
+		<h:commandButton value="Español" action="#{Start.idiomaEspanol}" immediate="true"></h:commandButton>
+		<h:commandButton value="Ingles" action="#{Start.idiomaIngles}" immediate="true"></h:commandButton>
+		<h:commandButton value="Euskera" action="#{Start.idiomaEuskera}" immediate="true"></h:commandButton>
+	</p>
+</h:form>
 </body>
 </f:view>
 </html>

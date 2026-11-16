@@ -10,8 +10,35 @@
  		<display-name>Start.xhtml</display-name>
  		<from-view-id>/Start.xhtml</from-view-id>
  		<navigation-case>
- 			<from-outcome>ok</from-outcome>
+ 			<from-outcome>okCreate</from-outcome>
  			<to-view-id>/CreateSale.xhtml</to-view-id>
+ 		</navigation-case>
+	</navigation-rule>
+
+	 <navigation-rule>
+ 		<display-name>Start.xhtml</display-name>
+ 		<from-view-id>/Start.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>okQuery</from-outcome>
+ 			<to-view-id>/CreateSale.xhtml</to-view-id>
+ 		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+ 		<display-name>StartIdiom.xhtml</display-name>
+ 		<from-view-id>/Start.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>idAct</from-outcome>
+ 			<to-view-id>/Start.xhtml</to-view-id>
+ 	</navigation-case>
+ 		
+	</navigation-rule>
+	<navigation-rule>
+ 		<display-name>CreateSale.xhtml</display-name>
+ 		<from-view-id>/CreateSale.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>cancel</from-outcome>
+ 			<to-view-id>/Start.xhtml</to-view-id>
  		</navigation-case>
 	</navigation-rule>
 
