@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:h="jakarta.faces.html"
+ xmlns:f="jakarta.faces.core"
+ xmlns:p="primefaces">
+<f:view>
+
+<h:head>
+	<title>Query sale</title>
+	<h:outputStylesheet library="css" name="CreateSale.css"/>
+</h:head>
+
+<h:body>
+
+<h:form>
+<table>
+	<tr>
+		<h2>
+			<h:outputText value="#{LanguageBean.tituloTotalText}"></h:outputText>
+		</h2>
+	</tr>
+	<tr>
+		<h:inputText style="widht=320px" id="campobusqueda" value="#{querySale.paramBusqueda}"></h:inputText>
+		<td>
+			<h:commandButton value="#{LanguageBean.buttonBuscarText}" action="#{querySale.mostrarFiltrado}"></h:commandButton>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<h:outputText value="#{LanguageBean.infoQuery}"></h:outputText>
+		</td>
+	</tr>
+	<tr>
+	   <td>
+		<p:dataTable id="tablaProductos" value="#{querySale.productos}" var="item" 
+			selectionMode="single" rowKey="#{item.saleNumber}" border="1">
+			<p:ajax event="rowSelect"></p:ajax>
+		<f:facet name="header" >Productos en venta </f:facet>
+		<p:column headerText="#{LanguageBean.tituloText}">
+			#{item.title}
+		</p:column>
+		<p:column headerText="#{LanguageBean.precioText}">
+			#{item.price}			
+		</p:column>
+		<p:column headerText="#{LanguageBean.fechaText}">
+			#{item.publicationDate}
+		</p:column>
+		<p:column>
+		
+			<h:commandButton value="Vermas" action="#{querySale.itemSelect}">
+				<f:setPropertyActionListener target="#{querySale.saleSeleccionado}" value="#{item}" />
+			</h:commandButton>
+			
+		</p:column>
+		</p:dataTable>
+	</td>
+	</tr>
+	<tr>
+		<td><h:commandButton value="#{LanguageBean.cancelText}" action="#{querySale.cancel}"></h:commandButton></td>
+	</tr>
+	</table>
+</h:form>
+<h:messages id="mensajes" style="color:blue" />
+</h:body>
+</f:view>
+</html>

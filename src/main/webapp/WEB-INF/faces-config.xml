@@ -20,6 +20,15 @@
  		<from-view-id>/Start.xhtml</from-view-id>
  		<navigation-case>
  			<from-outcome>okQuery</from-outcome>
+ 			<to-view-id>/QuerySale.xhtml</to-view-id>
+ 		</navigation-case>
+	</navigation-rule>
+	
+		 <navigation-rule>
+ 		<display-name>Start.xhtml</display-name>
+ 		<from-view-id>/Start.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>okCreate</from-outcome>
  			<to-view-id>/CreateSale.xhtml</to-view-id>
  		</navigation-case>
 	</navigation-rule>
@@ -42,5 +51,31 @@
  		</navigation-case>
 	</navigation-rule>
 
+	<navigation-rule>
+ 		<display-name>QuerySale.xhtml</display-name>
+ 		<from-view-id>/QuerySale.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>cancel</from-outcome>
+ 			<to-view-id>/Start.xhtml</to-view-id>
+ 		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+ 		<display-name>QuerySale.xhtml</display-name>
+ 		<from-view-id>/QuerySale.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>changeViewP</from-outcome>
+ 			<to-view-id>/SaleInfo.xhtml</to-view-id>
+ 		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+ 		<display-name>SaleInfo.xhtml</display-name>
+ 		<from-view-id>/SaleInfo.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>cancel</from-outcome>
+ 			<to-view-id>/QuerySale.xhtml</to-view-id>
+ 		</navigation-case>
+	</navigation-rule>
 
 </faces-config>

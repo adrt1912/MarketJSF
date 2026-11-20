@@ -11,17 +11,13 @@ import jakarta.inject.Named;
 @SessionScoped
 public class StartBean implements Serializable{
 	
-
-
 	public String getopcion() {
 		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.SelectOption");
 	}
 
-
 	public String getCreateSaleText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.CreateSale");
 	}
-
 
 	public String getQuerySaleText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.QuerySales");
@@ -35,12 +31,10 @@ public class StartBean implements Serializable{
 		return "idAct";
 	}
 	
-	
 	public String idiomaIngles() {
 		Locale.setDefault(new Locale("en"));
 		return "idAct";
 	}
-	
 	
 	public String idiomaEuskera() {
 		Locale.setDefault(new Locale("eus"));

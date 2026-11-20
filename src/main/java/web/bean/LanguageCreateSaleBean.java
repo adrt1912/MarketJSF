@@ -6,7 +6,7 @@ import java.util.ResourceBundle;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Named;
 
-@Named("LanguageCreateSale")
+@Named("LanguageBean")
 @SessionScoped
 public class LanguageCreateSaleBean implements Serializable {
 	
@@ -49,4 +49,21 @@ public class LanguageCreateSaleBean implements Serializable {
 	public String getProductCreatedText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated");
 	}
+	
+	public String getbuttonBuscarText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("QuerySalesGUI.Search");
+	}
+	
+	public String getinfoQuery() {
+		return ResourceBundle.getBundle("Etiquetas").getString("QuerySalesGUI.Products");
+	}
+	
+	public String gettituloTotalText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("QuerySalesGUI.FindProducts");
+	}
+	
+	public String getSaleIngoText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.Title");
+	}
+	
 }

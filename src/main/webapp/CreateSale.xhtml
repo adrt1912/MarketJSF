@@ -7,16 +7,16 @@
 
 <h:head>
 	<title>Create Sale</title>
-	<f:outputStylesheet library="css" name="CreateSale.css"/>
+	<h:outputStylesheet library="css" name="CreateSale.css"/>
 </h:head>
 
 <h:body>
 <p>
 <h:form>
 	<table>
-	<tr><h2><h:outputText value="#{LanguageCreateSale.title}"></h:outputText></h2></tr>
+	<tr><h2><h:outputText value="#{LanguageBean.title}"></h:outputText></h2></tr>
 		<tr>
-			<td><h4><h:outputText value="#{LanguageCreateSale.tituloText}"/></h4></td>
+			<td><h4><h:outputText value="#{LanguageBean.tituloText}"/></h4></td>
 			<td><h:inputText id="campoTitulo" value="#{CreateSale.titulo}" required="true"
 							requiredMessage="El título es obligatorio"
 				></h:inputText></td>
@@ -26,7 +26,7 @@
 		</tr>
 
 		<tr>
-			<td><h4><h:outputText value="#{LanguageCreateSale.descripcionText}"/></h4></td>
+			<td><h4><h:outputText value="#{LanguageBean.descripcionText}"/></h4></td>
 			<td><h:inputText id="campoDescripcion" value="#{CreateSale.descripcion}" required="true"
 								requiredMessage="El campo de descripcion ha de estar relleno"
 			></h:inputText></td>
@@ -34,7 +34,7 @@
 				</td>
 		</tr>
 		<tr>
-			<td><h4><h:outputText value="#{LanguageCreateSale.precioText}"/></h4></td>
+			<td><h4><h:outputText value="#{LanguageBean.precioText}"/></h4></td>
 			<td><h:inputText id="campoPrecio" value="#{CreateSale.precio}"
 								required="true"
 								validatorMessage="El precio ha de ser mayor a 0"
@@ -46,7 +46,7 @@
 				</td>
 		</tr>
 		<tr>
-			<td><h4><h:outputText value="#{LanguageCreateSale.fechaText}"/></h4></td>
+			<td><h4><h:outputText value="#{LanguageBean.fechaText}"/></h4></td>
 			<td><p:datePicker id="campoFecha" value="#{CreateSale.fecha}" pattern="dd/MM/yyyy" inline="false" required="true">
 					<p:ajax event="dateSelect" listener="#{CreateSale.onDateSelect}"></p:ajax>
 				</p:datePicker>
@@ -56,22 +56,22 @@
 				</td>
 		</tr>
 		<tr>
-			<td><h3><h:outputText value="#{LanguageCreateSale.statusText}"></h:outputText></h3></td>
+			<td><h3><h:outputText value="#{LanguageBean.statusText}"></h:outputText></h3></td>
 				<td><h:selectOneMenu value="#{CreateSale.status}">
 				<f:selectItems value="#{CreateSale.tipoStatus}"/>
-				<f:ajax event="change" listener="#{CreateSale.statusListener}" render="mensajes"/>
+				<f:ajax event="change" listener="#{CreateSale.statusListener}"/>
 				</h:selectOneMenu>
 			</td>
 			
 		</tr>
 		<tr>	<td>	
-			<h:commandButton value="#{LanguageCreateSale.uploadPictureText}"></h:commandButton>	
+			<h:commandButton value="#{LanguageBean.uploadPictureText}"></h:commandButton>	
 			</td>
 		</tr>
 		<tr>
 			<td>
-			<h:commandButton value="#{LanguageCreateSale.createSaleText}" action='#{CreateSale.createSale}' ></h:commandButton>
-			<h:commandButton value='#{LanguageCreateSale.cancelText}' action='#{CreateSale.goBack}' immediate="true"></h:commandButton>
+			<h:commandButton value="#{LanguageBean.createSaleText}" action='#{CreateSale.createSale}' ></h:commandButton>
+			<h:commandButton value='#{LanguageBean.cancelText}' action='#{CreateSale.goBack}' immediate="true"></h:commandButton>
 			</td>
 		</tr>
 	</table>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+ xmlns:h="jakarta.faces.html"
+ xmlns:f="jakarta.faces.core"
+ xmlns:p="primefaces">
+<f:view>
+
+<h:head>
+	<title>Sale info</title>
+	<h:outputStylesheet library="css" name="SaleInfo.css"/>
+</h:head>
+
+<h:body>
+
+<h:form>
+<table>
+	<tr>
+		<td>
+			<h2>
+				<h:outputText class="saleInfTitle" value="#{LanguageBean.saleIngoText}"></h:outputText>
+			</h2>
+		</td>	
+	</tr>
+	<tr>
+		
+			<td><h:outputText value="#{LanguageBean.tituloText}"></h:outputText></td>
+			<td><h:outputText value="#{querySale.saleSeleccionado.title}"></h:outputText></td>
+	</tr>
+	<tr>
+		<td><h:outputText value="#{LanguageBean.descripcionText}"></h:outputText></td>
+		<td><h:outputText value="#{querySale.saleSeleccionado.description}"></h:outputText></td>
+	</tr>
+	<tr>
+		<td><h:outputText value="#{LanguageBean.precioText}"></h:outputText></td>
+		<td><h:outputText value="#{querySale.saleSeleccionado.price}"></h:outputText></td>
+	</tr>
+	<tr>
+		<td><h:outputText value="#{LanguageBean.statusText}"></h:outputText></td>
+		<td><h:outputText value="#{querySale.saleSeleccionado.status}"></h:outputText></td>
+	</tr>
+	<tr>
+		<td><h:outputText value="#{LanguageBean.fechaText}"></h:outputText></td>
+		<td><h:outputText value="#{querySale.saleSeleccionado.publicationDate}"></h:outputText></td>
+	</tr>
+	<tr>
+		<td>
+			<h:commandButton value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton>
+		</td>
+	</tr>
+	</table>
+</h:form>
+<h:messages id="mensajes" style="color:blue" />
+</h:body>
+</f:view>
+</html>
