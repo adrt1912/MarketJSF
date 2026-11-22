@@ -11,6 +11,7 @@ import jakarta.inject.Named;
 public class BLFacadeBean {
     private static BLFacade facadeInterface;
 
+    //Se crea un facadeInterface por aplicacin para usarlo sino no se como crear ventas
     public BLFacadeBean() {
         try {
             facadeInterface = new BLFacadeImplementation(new DataAccess());

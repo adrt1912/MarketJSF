@@ -36,17 +36,25 @@
 	</tr>
 	<tr>
 		<td><h:outputText value="#{LanguageBean.statusText}"></h:outputText></td>
-		<td><h:outputText value="#{querySale.saleSeleccionado.status}"></h:outputText></td>
+		<td><h:outputText value="#{querySale.status}"></h:outputText></td>
 	</tr>
 	<tr>
 		<td><h:outputText value="#{LanguageBean.fechaText}"></h:outputText></td>
-		<td><h:outputText value="#{querySale.saleSeleccionado.publicationDate}"></h:outputText></td>
+		<td><h:outputText value="#{querySale.parseDate}"></h:outputText></td>
 	</tr>
 	<tr>
 		<td>
 			<h:commandButton value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton>
 		</td>
 	</tr>
+	
+	<tr>
+		<td>
+			<h:outputText value="#{LanguageBean.imageText}"></h:outputText>
+			<
+		</td>
+	</tr>
+	
 	</table>
 </h:form>
 <h:messages id="mensajes" style="color:blue" />

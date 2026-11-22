@@ -7,7 +7,7 @@
 
 <h:head>
 	<title>Query sale</title>
-	<h:outputStylesheet library="css" name="CreateSale.css"/>
+	<h:outputStylesheet library="css" name="QuerySale.css"/>
 </h:head>
 
 <h:body>
@@ -25,29 +25,27 @@
 			<h:commandButton value="#{LanguageBean.buttonBuscarText}" action="#{querySale.mostrarFiltrado}"></h:commandButton>
 		</td>
 	</tr>
-	<tr>
-		<td>
-			<h:outputText value="#{LanguageBean.infoQuery}"></h:outputText>
-		</td>
-	</tr>
+
 	<tr>
 	   <td>
 		<p:dataTable id="tablaProductos" value="#{querySale.productos}" var="item" 
 			selectionMode="single" rowKey="#{item.saleNumber}" border="1">
 			<p:ajax event="rowSelect"></p:ajax>
-		<f:facet name="header" >Productos en venta </f:facet>
+		<f:facet name="header" >#{LanguageBean.infoQuery} </f:facet>
 		<p:column headerText="#{LanguageBean.tituloText}">
-			#{item.title}
+			<h:outputText value="#{item.title}"/>
 		</p:column>
 		<p:column headerText="#{LanguageBean.precioText}">
-			#{item.price}			
+			<h:outputText value="#{item.price}"/>			
 		</p:column>
-		<p:column headerText="#{LanguageBean.fechaText}">
-			#{item.publicationDate}
+		<p:column headerText="#{LanguageBean.fechaText}" pattern="dd-MM-yyyy">
+			<h:outputText value="#{item.publicationDate}">
+				<f:convertDateTime pattern="dd-MM-yyyy"></f:convertDateTime>
+			</h:outputText>
 		</p:column>
 		<p:column>
 		
-			<h:commandButton value="Vermas" action="#{querySale.itemSelect}">
+			<h:commandButton value="#{LanguageBean.verMas}" action="#{querySale.itemSelect}">
 				<f:setPropertyActionListener target="#{querySale.saleSeleccionado}" value="#{item}" />
 			</h:commandButton>
 			

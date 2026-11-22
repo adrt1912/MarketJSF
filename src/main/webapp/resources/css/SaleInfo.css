@@ -1,7 +1,11 @@
-
 body{
-	background-color: #f4f6f9;
+	
+	background-color: #f0f4f8;
 }
+form{
+	background-color:#ffffff
+}
+
 saleInfTitle{
 	margin-bottom:20px
 }

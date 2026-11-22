@@ -1,7 +1,9 @@
 package web.bean;
-import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.InputStream;
 import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -15,8 +17,8 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.AjaxBehaviorEvent;
-import jakarta.inject.Named; 
-
+import jakarta.inject.Named;
+import jakarta.servlet.http.Part;
 
 @Named("CreateSale")
 @SessionScoped
@@ -28,9 +30,9 @@ public class CreateSaleBean implements Serializable{
 	private String descripcion;
 	private String status;
 	private List<String> tipoStatus=new ArrayList<String>();
-	private File targetFile=null;
-	private BufferedImage targetImg;
-
+	//Para la imagen, Part es lo que guarda el xhtml, y File el que debemos pasar al metodo create Sale
+	private Part archivo;
+	private File archivoDeCrear;
 	
 	public CreateSaleBean() {
 		this.tipoStatus = Utils.getStatus();
@@ -51,11 +53,13 @@ public class CreateSaleBean implements Serializable{
 		this.tipoStatus=tipos;
 	}
 	public void onDateSelect(SelectEvent event) {
-		FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Fecha escogida: "+event.getObject()));
+		this.fecha=(Date) event.getObject();
+		checkFecha();
 	}
 	
 	public void statusListener(AjaxBehaviorEvent event) {
 		FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("El tipo del usuario:"+tipoStatus));
+		checkFecha();
 	}
 
 	public Date getFecha() {
@@ -98,13 +102,57 @@ public class CreateSaleBean implements Serializable{
 	
 	public void createSale() {
 		
+		if(checkFecha())
 			try {
-				BLFacade facade = BLFacadeBean.getBusinessLogic();
-				facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, "seller1@gmail.com", targetFile);
-				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
+				//El xhtml al guardar el boton inputFile guarda un objeto Part
+				//El archivo de la imagen mira si es correcto y guarda un File
+				if (archivo != null && archivo.getSize() > 0) {
+					//Crea un archivo con el nombre este
+					archivoDeCrear = File.createTempFile("sale_", ".png");
+					//En el path del nuevo archivo guarda la foto
+					archivo.write(archivoDeCrear.getAbsolutePath());
+				}
+				//Si hay foto
+				if(archivoDeCrear!=null) {
+					//Se obtiene el buisness logic y se inserta, si todo bien se muestra un mensaje
+					
+					//Guadra la foto en el codigo para luego poder usarla para mostrar
+					new File("src/main/resources/images").mkdirs(); // 1. Evita el FileNotFoundException
+					BLFacade facade = BLFacadeBean.getBusinessLogic();
+					
+					facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, "seller1@gmail.com", archivoDeCrear);
+					FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
+					//Se reinician los valores para la imagen
+					archivo=null;
+					archivoDeCrear=null;
+				}else {
+					//Si no hay foto pone un texto error junto al boton de subir
+					FacesContext.getCurrentInstance().addMessage("form:campoArchivo", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorFileNotUploadedException")));
+				}
 			} catch (Exception e1) {
+				//No compruebo si ya existe, ya que sino salta una excepcion y entra aqui
 				e1.printStackTrace();
-				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
+				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.SaleAlreadyExist")));
 			}
 	}
+	
+	public boolean checkFecha() {
+		if(fecha==null) {
+			FacesContext.getCurrentInstance().addMessage("form:campoFecha", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.DateNull")));
+			return false;
+		}else if(!fecha.after(new Date())){
+			FacesContext.getCurrentInstance().addMessage("form:campoFecha", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorSaleMustBeLaterThanToday")));
+			return false;
+		}
+		return true;
+	}
+
+	public Part getArchivo() {
+		return archivo;
+	}
+
+	public void setArchivo(Part archivo) {
+		this.archivo = archivo;
+	}
+	
 }

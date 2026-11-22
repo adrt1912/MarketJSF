@@ -9,6 +9,7 @@ import jakarta.inject.Named;
 @Named("LanguageBean")
 @SessionScoped
 public class LanguageCreateSaleBean implements Serializable {
+	//Este bean es solo para textos y traducciones, asi los separo de la logica de calculo
 	
 	public String getTituloText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.Title");
@@ -64,6 +65,18 @@ public class LanguageCreateSaleBean implements Serializable {
 	
 	public String getSaleIngoText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.Title");
+	}
+	
+	public String geterrorCampoVacio() {
+		return ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ParamNullException");
+	}
+	
+	public String getVerMas() {
+		return ResourceBundle.getBundle("Etiquetas").getString("QuerySalesGUI.SeeMore");
+	}
+	
+	public String getImageText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.Image");
 	}
 	
 }

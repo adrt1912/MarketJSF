@@ -8,7 +8,7 @@
 	<title>Mercado</title>
 	<h:outputStylesheet library="css" name="StartStyle.css"/>
 </h:head>
-<body>
+<h:body>
 <h:form>
 	<p>
 		<h2><h:outputText value="#{Start.opcion}"/></h2>
@@ -20,11 +20,11 @@
 		<h:commandButton value="#{Start.querySaleText}" action="#{Start.querySale}" />
 	</p>
 	<p>
-		<h:commandButton value="Español" action="#{Start.idiomaEspanol}" immediate="true"></h:commandButton>
-		<h:commandButton value="Ingles" action="#{Start.idiomaIngles}" immediate="true"></h:commandButton>
-		<h:commandButton value="Euskera" action="#{Start.idiomaEuskera}" immediate="true"></h:commandButton>
+		<h:commandButton value="Español" action="#{Start.idiomaEspanol}" immediate="true" styleClass="languageButton"></h:commandButton>
+		<h:commandButton value="Ingles" action="#{Start.idiomaIngles}" immediate="true" styleClass="languageButton"></h:commandButton>
+		<h:commandButton value="Euskera" action="#{Start.idiomaEuskera}" immediate="true" styleClass="languageButton"></h:commandButton>
 	</p>
 </h:form>
-</body>
+</h:body>
 </f:view>
 </html>
