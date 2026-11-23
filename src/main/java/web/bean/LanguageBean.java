@@ -1,6 +1,7 @@
 package web.bean;
 
 import java.io.Serializable;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import jakarta.enterprise.context.SessionScoped;
@@ -8,7 +9,24 @@ import jakarta.inject.Named;
 
 @Named("LanguageBean")
 @SessionScoped
-public class LanguageCreateSaleBean implements Serializable {
+public class LanguageBean implements Serializable {
+	
+	
+	public String idiomaEspanol() {
+		Locale.setDefault(new Locale("es"));
+		return "idAct";
+	}
+	
+	public String idiomaIngles() {
+		Locale.setDefault(new Locale("en"));
+		return "idAct";
+	}
+	
+	public String idiomaEuskera() {
+		Locale.setDefault(new Locale("eus"));
+		return "idAct";
+	}
+	
 	//Este bean es solo para textos y traducciones, asi los separo de la logica de calculo
 	
 	public String getTituloText() {
@@ -31,7 +49,7 @@ public class LanguageCreateSaleBean implements Serializable {
 		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.Status");
 	}
 	
-	public String getCreateSaleText() {
+	public String getCreateProductText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.CreateProduct");
 	}
 	
@@ -41,10 +59,6 @@ public class LanguageCreateSaleBean implements Serializable {
 
 	public String getUploadPictureText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.LoadPicture");
-	}
-
-	public String getTitle() {
-		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.CreateSale");
 	}
 
 	public String getProductCreatedText() {
@@ -79,4 +93,36 @@ public class LanguageCreateSaleBean implements Serializable {
 		return ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.Image");
 	}
 	
+	public String getLogInText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.logIn");
+	}
+	
+	public String getRegisterText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.register");
+	}
+	
+	public String getopcion() {
+		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.SelectOption");
+	}
+
+	public String getCreateSaleText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.CreateSale");
+	}
+
+	public String getQuerySaleText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("MainGUI.QuerySales");
+	}
+	
+	public String getLogOutText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.logout");
+	}
+	
+	public String getNameText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.name");
+	}
+	
+	public String getPassText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.password");
+	}
+
 }

@@ -1,30 +1,53 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
  xmlns:h="jakarta.faces.html"
- xmlns:f="jakarta.faces.core">
+ xmlns:f="jakarta.faces.core"
+ xmlns:p="primefaces">
 <f:view>
 
 <h:head>
-	<title>Mercado</title>
-	<h:outputStylesheet library="css" name="StartStyle.css"/>
+	<title>Start</title>
+		<h:outputStylesheet library="css" name="ActionLogInStyke.css"/>
 </h:head>
+
 <h:body>
+
 <h:form>
-	<p>
-		<h2><h:outputText value="#{Start.opcion}"/></h2>
-	</p>
-	<p>
-		<h:commandButton value="#{Start.createSaleText}" action="#{Start.createSale}" />
-	</p>
-	<p>
-		<h:commandButton value="#{Start.querySaleText}" action="#{Start.querySale}" />
-	</p>
-	<p>
-		<h:commandButton value="Español" action="#{Start.idiomaEspanol}" immediate="true" styleClass="languageButton"></h:commandButton>
-		<h:commandButton value="Ingles" action="#{Start.idiomaIngles}" immediate="true" styleClass="languageButton"></h:commandButton>
-		<h:commandButton value="Euskera" action="#{Start.idiomaEuskera}" immediate="true" styleClass="languageButton"></h:commandButton>
-	</p>
+<table>
+	<tr>
+		<td>
+			<h1><h:outputText value="Market"></h:outputText></h1>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<p>	
+				<h:commandButton value="#{LanguageBean.logInText}" action="logIn"></h:commandButton>
+			</p>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
+			<p>
+				<h:commandButton value="#{LanguageBean.registerText}" action="register"></h:commandButton>
+			</p>
+		</td>
+	</tr>	
+	
+	<tr>
+		<td>	
+			<p>
+				<h:commandButton value="Español" action="#{LanguageBean.idiomaEspanol}" immediate="true" styleClass="languageButton"></h:commandButton>
+				<h:commandButton value="Ingles" action="#{LanguageBean.idiomaIngles}" immediate="true" styleClass="languageButton"></h:commandButton>
+				<h:commandButton value="Euskera" action="#{LanguageBean.idiomaEuskera}" immediate="true" styleClass="languageButton"></h:commandButton>
+			</p>
+		</td>
+	</tr>
+
+	</table>
 </h:form>
+<h:messages id="mensajes" style="color:red" />
 </h:body>
 </f:view>
 </html>

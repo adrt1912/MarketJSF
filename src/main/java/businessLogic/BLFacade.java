@@ -5,6 +5,7 @@ import java.util.Date;
 import java.util.List;
 
 import domain.Sale;
+import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -65,6 +66,14 @@ public interface BLFacade  {
 		
 	@WebMethod public Image downloadImage(String imageName);
 	
+	
+	//Métodos sacados del proyecto del año pasado
+	
+	 public int makeLogin(String email, String password);
+	 
+	public int createAccount(String email, String name, String pass, boolean seller);
 
+	   @WebMethod
+	public Seller isLogged(String email, String password);
 	
 }

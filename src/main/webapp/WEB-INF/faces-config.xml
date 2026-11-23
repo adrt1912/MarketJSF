@@ -6,9 +6,73 @@
 	https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
  	version="3.0">
 
-	 <navigation-rule>
+	<navigation-rule>
  		<display-name>Start.xhtml</display-name>
  		<from-view-id>/Start.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>logIn</from-outcome>
+ 			<to-view-id>/Login.xhtml</to-view-id>
+ 		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+ 		<display-name>Start.xhtml</display-name>
+ 		<from-view-id>/Start.xhtml</from-view-id>
+ 		<navigation-case>
+ 			<from-outcome>register</from-outcome>
+ 			<to-view-id>/Register.xhtml</to-view-id>
+ 		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<display-name>Login.xhtml</display-name>
+		<from-view-id>/Login.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>loginOk</from-outcome>
+			<to-view-id>/ActionLogIn.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+	<display-name>Register.xhtml</display-name>
+	<from-view-id>/Register.xhtml</from-view-id>
+	<navigation-case>
+		<from-outcome>OkNewAccount</from-outcome>
+		<to-view-id>/ActionLogIn.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+	<display-name>ActionLogIn.xhtml</display-name>
+	<from-view-id>/ActionLogIn.xhtml</from-view-id>
+	<navigation-case>
+		<from-outcome>cancel</from-outcome>
+		<to-view-id>/Start.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
+		<display-name>Login.xhtml</display-name>
+		<from-view-id>/Login.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>cancel</from-outcome>
+			<to-view-id>/Start.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+
+	<navigation-rule>
+		<display-name>Register.xhtml</display-name>
+		<from-view-id>/Register.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>cancel</from-outcome>
+			<to-view-id>/Start.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+	 <navigation-rule>
+ 		<display-name>ActionLogIn.xhtml</display-name>
+ 		<from-view-id>/ActionLogIn.xhtml</from-view-id>
  		<navigation-case>
  			<from-outcome>okCreate</from-outcome>
  			<to-view-id>/CreateSale.xhtml</to-view-id>
@@ -16,8 +80,8 @@
 	</navigation-rule>
 
 	 <navigation-rule>
- 		<display-name>Start.xhtml</display-name>
- 		<from-view-id>/Start.xhtml</from-view-id>
+ 		<display-name>ActionLogIn.xhtml</display-name>
+ 		<from-view-id>/ActionLogIn.xhtml</from-view-id>
  		<navigation-case>
  			<from-outcome>okQuery</from-outcome>
  			<to-view-id>/QuerySale.xhtml</to-view-id>
@@ -25,8 +89,8 @@
 	</navigation-rule>
 	
 		 <navigation-rule>
- 		<display-name>Start.xhtml</display-name>
- 		<from-view-id>/Start.xhtml</from-view-id>
+ 		<display-name>ActionLogIn.xhtml</display-name>
+ 		<from-view-id>/ActionLogIn.xhtml</from-view-id>
  		<navigation-case>
  			<from-outcome>okCreate</from-outcome>
  			<to-view-id>/CreateSale.xhtml</to-view-id>
@@ -34,11 +98,11 @@
 	</navigation-rule>
 	
 	<navigation-rule>
- 		<display-name>StartIdiom.xhtml</display-name>
- 		<from-view-id>/Start.xhtml</from-view-id>
+ 		<display-name>ActionLogIn.xhtml</display-name>
+ 		<from-view-id>/ActionLogIn.xhtml</from-view-id>
  		<navigation-case>
  			<from-outcome>idAct</from-outcome>
- 			<to-view-id>/Start.xhtml</to-view-id>
+ 			<to-view-id>/ActionLogIn.xhtml</to-view-id>
  	</navigation-case>
  		
 	</navigation-rule>
@@ -47,7 +111,7 @@
  		<from-view-id>/CreateSale.xhtml</from-view-id>
  		<navigation-case>
  			<from-outcome>cancel</from-outcome>
- 			<to-view-id>/Start.xhtml</to-view-id>
+ 			<to-view-id>/ActionLogIn.xhtml</to-view-id>
  		</navigation-case>
 	</navigation-rule>
 
@@ -56,7 +120,7 @@
  		<from-view-id>/QuerySale.xhtml</from-view-id>
  		<navigation-case>
  			<from-outcome>cancel</from-outcome>
- 			<to-view-id>/Start.xhtml</to-view-id>
+ 			<to-view-id>/ActionLogIn.xhtml</to-view-id>
  		</navigation-case>
 	</navigation-rule>
 

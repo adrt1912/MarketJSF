@@ -14,7 +14,9 @@
 <p>
 <h:form id="form" enctype="multipart/form-data">
 	<table>
-	<tr><h2><h:outputText value="#{LanguageBean.title}"></h:outputText></h2></tr>
+		<tr>
+			<h2><h:outputText value="#{LanguageBean.createSaleText}"></h:outputText></h2>
+		</tr>
 		<tr>
 			<td><h4><h:outputText value="#{LanguageBean.tituloText}"/></h4></td>
 			<td><h:inputText id="campoTitulo" value="#{CreateSale.titulo}" required="true"
@@ -57,6 +59,7 @@
 					<p:ajax event="dateSelect" listener="#{CreateSale.onDateSelect}" update="msgFecha"></p:ajax>
 				</p:datePicker>
 			</td>
+			
 			<td>		
 			<h:message id="msgFecha" for="campoFecha" style="color:red" />
 				</td>
@@ -82,7 +85,7 @@
 		</tr>
 		<tr>
 			<td>
-			<h:commandButton value="#{LanguageBean.createSaleText}" action='#{CreateSale.createSale}' ></h:commandButton>
+			<h:commandButton value="#{LanguageBean.createProductText}" action='#{CreateSale.createSale(AccountBean.sellerLoged.email)}' ></h:commandButton>
 			<h:commandButton value='#{LanguageBean.cancelText}' action='#{CreateSale.goBack}' immediate="true"></h:commandButton>
 			</td>
 		</tr>

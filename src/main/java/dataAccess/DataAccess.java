@@ -20,6 +20,7 @@ import javax.persistence.TypedQuery;
 import configuration.ConfigXML;
 import configuration.UtilDate;
 import domain.Seller;
+import domain.User;
 import domain.Sale;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
@@ -79,17 +80,17 @@ public class DataAccess  {
 		try { 
 	       
 		    //Create sellers 
-			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez");
-			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga");
-			Seller seller3=new Seller("seller3@gmail.com","Test Seller");
+			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez","1234");
+			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga","1234");
+			Seller seller3=new Seller("seller3@gmail.com","Test Seller","1234");
 
 			
 			//Create products
 			Date today = UtilDate.trim(new Date());
 		
 			
-			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 10, 2,  today, null);
-			seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",20,  2,  today, null);
+			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 1, 2,  today, null);
+			seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",2,  2,  today, null);
 			seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 175, 1,  today, null);
 
 
@@ -248,5 +249,41 @@ public void open(){
 		db.close();
 		System.out.println("DataAcess closed");
 	}
+	
+	//Metodos del proyecto del año pasado para el inicio sesion y registro
+	public boolean addUser(User u) {
+		boolean res = false;
+		String email = u.getEmail();
+
+		if (db.find(User.class, email) == null) {
+			db.getTransaction().begin();
+			db.persist(u);
+			db.getTransaction().commit();
+			res = true;
+		}
+		return res;
+
+	}
+
+	public User browseUser(String email) {
+		User u = db.find(User.class, email);
+		return u;
+	}
+	
+	/*public List<ProposedSale> getPurchasedSales(String desc, String mail) {
+		System.out.println(">> DataAccess: getProducts=> from= "+desc);
+	
+		List<ProposedSale> res = new ArrayList<ProposedSale>();	
+		TypedQuery<ProposedSale> query = db.createQuery("SELECT ps FROM ProposedSale ps WHERE ps.sale.title LIKE ?1 AND ps.sale.purchased = true AND ps.buyer.email=?2",ProposedSale.class);   
+		query.setParameter(1, "%"+desc+"%");
+		query.setParameter(2, mail);
+		
+		List<ProposedSale> sales = query.getResultList();
+	 	 for (ProposedSale sale:sales){
+		   res.add(sale);
+		  }
+	 	return res;
+	}*/
+
 	
 }

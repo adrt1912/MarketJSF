@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf17953789834000" configfile="/Market26JSF/src/main/webapp/WEB-INF/faces-config.xml">
+  <nodes xsi:type="pageflow:PFPage" name="ActionLogIn.xhtml" id="pf179537904548412" referenceLink="//@navigationRule.3/@navigationCase.0/@toViewId|" outlinks="pf17954392886531 pf17954392886532 pf17954392886533 pf17954392886534 pf179543932996814" inlinks="pf17954367071480 pf17954392886534 pf17954392886536 pf17954392886537 pf179544065997818" path="/ActionLogIn.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="Start.xhtml" id="pf179537982401017" referenceLink="//@navigationRule.6/@navigationCase.0/@toViewId|" outlinks="pf179537992855118 pf179543955111415" inlinks="pf17954392886538 pf179543932996814 pf179544065997819" path="/Start.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="Login.xhtml" id="pf179537992855119" referenceLink="//@navigationRule.6/@fromViewId|" outlinks="pf17954367071480 pf17954392886538" inlinks="pf179537992855118" path="/Login.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="CreateSale.xhtml" id="pf17954392886539" referenceLink="//@navigationRule.9/@fromViewId|" outlinks="pf17954392886536" inlinks="pf17954392886531 pf17954392886533" path="/CreateSale.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="QuerySale.xhtml" id="pf179543928865310" referenceLink="//@navigationRule.12/@navigationCase.0/@toViewId|" outlinks="pf17954392886537 pf179543928865311" inlinks="pf17954392886532 pf179543928865312" path="/QuerySale.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="SaleInfo.xhtml" id="pf179543928865313" referenceLink="//@navigationRule.12/@fromViewId|" outlinks="pf179543928865312" inlinks="pf179543928865311" path="/SaleInfo.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="Register.xhtml" id="pf179543955111416" referenceLink="//@navigationRule.6/@fromViewId|" outlinks="pf179544065997818 pf179544065997819" inlinks="pf179543955111415" path="/Register.xhtml"/>
+  <links id="pf179537992855118" target="pf179537992855119" source="pf179537982401017" outcome="logIn"/>
+  <links id="pf17954367071480" target="pf179537904548412" source="pf179537992855119" outcome="loginOk"/>
+  <links id="pf17954392886538" target="pf179537982401017" source="pf179537992855119" outcome="cancel"/>
+  <links id="pf17954392886531" target="pf17954392886539" source="pf179537904548412" outcome="okCreate"/>
+  <links id="pf17954392886532" target="pf179543928865310" source="pf179537904548412" outcome="okQuery"/>
+  <links id="pf17954392886533" target="pf17954392886539" source="pf179537904548412" outcome="okCreate"/>
+  <links id="pf17954392886534" target="pf179537904548412" source="pf179537904548412" outcome="idAct"/>
+  <links id="pf17954392886536" target="pf179537904548412" source="pf17954392886539" outcome="cancel"/>
+  <links id="pf17954392886537" target="pf179537904548412" source="pf179543928865310" outcome="cancel"/>
+  <links id="pf179543928865311" target="pf179543928865313" source="pf179543928865310" outcome="changeViewP"/>
+  <links id="pf179543928865312" target="pf179543928865310" source="pf179543928865313" outcome="cancel"/>
+  <links id="pf179543932996814" target="pf179537982401017" source="pf179537904548412" outcome="cancel"/>
+  <links id="pf179543955111415" target="pf179543955111416" source="pf179537982401017" outcome="register"/>
+  <links id="pf179544065997818" target="pf179537904548412" source="pf179543955111416" outcome="OkNewAccount"/>
+  <links id="pf179544065997819" target="pf179537982401017" source="pf179543955111416" outcome="cancel"/>
+</pageflow:Pageflow>

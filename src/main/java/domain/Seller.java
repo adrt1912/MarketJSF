@@ -14,17 +14,16 @@ import javax.xml.bind.annotation.XmlIDREF;
 
 @XmlAccessorType(XmlAccessType.FIELD)
 @Entity
-public class Seller implements Serializable {
+public class Seller extends User implements Serializable {
 	
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	@XmlID
-	@Id 
-	private String email;
-	private String name; 
-	@XmlIDREF
+	
+	 
+	//private String email;
+	//private String name; 
 	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
 
@@ -32,14 +31,20 @@ public class Seller implements Serializable {
 		super();
 	}
 
-	public Seller(String email, String name) {
-		this.email = email;
-		this.name = name;
+	public Seller(String email,String name) {
+		setEmail(email);
+		setName(name);
+	}
+	
+	public Seller(String email, String name,String pass) {
+		setEmail(email);
+		setName(name);
+		setPassword(pass);
 	}
 	
 	
-	public String getEmail() {
-		return email;
+	/*public String getEmail() {
+		return email; 	 
 	}
 
 	public void setEmail(String email) {
@@ -53,12 +58,12 @@ public class Seller implements Serializable {
 	public void setName(String name) {
 		this.name = name;
 	}
-	
+	*/
 
 	
 	
 	public String toString(){
-		return email+";"+name+sales;
+		return getEmail()+";"+getName()+sales;
 	}
 	
 	/**
@@ -107,7 +112,7 @@ public class Seller implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Seller other = (Seller) obj;
-		if (email != other.email)
+		if (getEmail() != other.getEmail())
 			return false;
 		return true;
 	}

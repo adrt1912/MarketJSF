@@ -1,9 +1,6 @@
 package web.bean;
 import java.io.File;
-import java.io.InputStream;
 import java.io.Serializable;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -12,6 +9,7 @@ import java.util.ResourceBundle;
 import org.primefaces.event.SelectEvent;
 
 import businessLogic.BLFacade;
+import exceptions.SaleAlreadyExistException;
 import gui.Utils;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
@@ -58,7 +56,6 @@ public class CreateSaleBean implements Serializable{
 	}
 	
 	public void statusListener(AjaxBehaviorEvent event) {
-		FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("El tipo del usuario:"+tipoStatus));
 		checkFecha();
 	}
 
@@ -100,7 +97,7 @@ public class CreateSaleBean implements Serializable{
 	
 	}
 	
-	public void createSale() {
+	public void createSale(String email) {
 		
 		if(checkFecha())
 			try {
@@ -113,26 +110,32 @@ public class CreateSaleBean implements Serializable{
 					archivo.write(archivoDeCrear.getAbsolutePath());
 				}
 				//Si hay foto
-				if(archivoDeCrear!=null) {
+				if(archivoDeCrear!=null&&email!=null) {
 					//Se obtiene el buisness logic y se inserta, si todo bien se muestra un mensaje
 					
 					//Guadra la foto en el codigo para luego poder usarla para mostrar
 					new File("src/main/resources/images").mkdirs(); // 1. Evita el FileNotFoundException
 					BLFacade facade = BLFacadeBean.getBusinessLogic();
 					
-					facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, "seller1@gmail.com", archivoDeCrear);
+					facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, email, archivoDeCrear);
 					FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
 					//Se reinician los valores para la imagen
-					archivo=null;
+					setArchivo(null);
 					archivoDeCrear=null;
+					setTitulo(null);
+					setPrecio(0);
+					setDescripcion(null);
 				}else {
 					//Si no hay foto pone un texto error junto al boton de subir
 					FacesContext.getCurrentInstance().addMessage("form:campoArchivo", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorFileNotUploadedException")));
 				}
-			} catch (Exception e1) {
+			} catch (SaleAlreadyExistException e1) {
 				//No compruebo si ya existe, ya que sino salta una excepcion y entra aqui
 				e1.printStackTrace();
 				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.SaleAlreadyExist")));
+			}catch(Exception e) {
+				e.printStackTrace();
+				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Otro error al crear")));
 			}
 	}
 	

@@ -8,7 +8,8 @@ import javax.jws.WebService;
 
 import dataAccess.DataAccess;
 import domain.Sale;
-import exceptions.FileNotUploadedException;
+import domain.Seller;
+import domain.User;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
@@ -108,6 +109,67 @@ public class BLFacadeImplementation  implements BLFacade {
         return null;
     }
 
+    //Metodos del proyecto del año asado
     
+    @WebMethod
+    public Seller isLogged(String email, String password) {
+        dbManager.open();
+        User u = dbManager.browseUser(email);
+        dbManager.close();
+        if (u instanceof Seller && u.checkLogin(password)) {
+            return (Seller) u;
+        }
+        return null;
+    }
+    
+    
+    public int createAccount(String email, String name, String pass, boolean seller) {
+    	
+    	int tipo;
+    	int res=0;
+    	User newUser;
+    	
+    	/*if(seller) {
+    		newUser=new Seller(email,name,pass);
+    		tipo=2;
+    	}
+    	else {
+    		newUser=new Buyer(email,name,pass);
+    		tipo=1;
+    	}*/
+    	newUser=new Seller(email,name,pass);
+    	tipo=2;
+    	dbManager.open();
+    	boolean anadido = dbManager.addUser(newUser);
+    	dbManager.close();
+    	if(anadido) {
+    		res=tipo;
+    	}
+    	
+    	return res;
+    }
+    
+    //0: no añadido; 1: buyer ; 2:seller
+    public int makeLogin(String email, String password) {
+    	
+    	int tipo = 0;
+    	dbManager.open();
+    	User u = dbManager.browseUser(email);
+    	dbManager.close();
+    	if(u!=null) {
+    		boolean exito = u.checkLogin(password);
+    		if(exito) {
+    			if (u instanceof Seller) {
+    				tipo = 2;
+    			}else {
+    				tipo = 1;
+    			}
+    			
+    		}
+    	}
+    	return tipo;
+    }
+
+
 }
 
