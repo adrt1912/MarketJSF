@@ -23,7 +23,6 @@ public class QuerySaleBean implements Serializable{
 	private List<Sale> productos=new ArrayList<Sale>();
 	
 	public QuerySaleBean() {
-		Date today = UtilDate.trim(new Date());
 		BLFacade facade = BLFacadeBean.getBusinessLogic();
 		setProductos(facade.getSales(""));
 	}
@@ -45,12 +44,41 @@ public class QuerySaleBean implements Serializable{
 	}
 	
 	public void mostrarFiltrado() {
-		BLFacade facade = BLFacadeBean.getBusinessLogic();
-		setProductos(facade.getSales(paramBusqueda));
+		List<Sale> listaTotal=new ArrayList<Sale>(productos);
+		productos.clear();
+
+		for(int i=0;i<listaTotal.size();i++) {
+			Sale s=listaTotal.get(i); 
+			if(s.getTitle().contains(paramBusqueda)) {
+				productos.add(s);
+			}
+		}
 	}
 	
-	public String cancel() {
-		return "cancel";
+	public void filtrarMisVentas(String email) {
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+		List<Sale> listaTotal=facade.getSales("");
+		productos.clear();
+
+		for(int i=0;i<listaTotal.size();i++) {
+			Sale s=listaTotal.get(i); 
+			if(s.getSeller().getEmail().equals(email)) {
+				productos.add(s);
+			}
+		}
+	}
+	
+	public void filtrarOtrasVentas(String email) {
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+		List<Sale> listaTotal=facade.getSales("");
+		productos.clear();
+
+		for(int i=0;i<listaTotal.size();i++) {
+			Sale s=listaTotal.get(i); 
+			if(!s.getSeller().getEmail().equals(email)) {
+				productos.add(s);
+			}
+		}
 	}
 	
 	public String itemSelect() {

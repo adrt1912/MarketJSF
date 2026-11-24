@@ -20,12 +20,19 @@
 		</h2>
 	</tr>
 	<tr>
-		<h:inputText style="widht=320px" id="campobusqueda" value="#{querySale.paramBusqueda}"></h:inputText>
 		<td>
+			<h:inputText style="widht=320px" id="campobusqueda" value="#{querySale.paramBusqueda}"></h:inputText>	
 			<h:commandButton value="#{LanguageBean.buttonBuscarText}" action="#{querySale.mostrarFiltrado}"></h:commandButton>
 		</td>
 	</tr>
-
+	
+	<tr>
+		<td>
+			<h:commandButton value="#{LanguageBean.mySalesText}" action="#{querySale.filtrarMisVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
+			<h:commandButton value="#{LanguageBean.otherSalesText}" action="#{querySale.filtrarOtrasVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
+		</td>
+	</tr>
+	
 	<tr>
 	   <td>
 		<p:dataTable id="tablaProductos" value="#{querySale.productos}" var="item" 
@@ -54,7 +61,7 @@
 	</td>
 	</tr>
 	<tr>
-		<td><h:commandButton value="#{LanguageBean.cancelText}" action="#{querySale.cancel}"></h:commandButton></td>
+		<td><h:commandButton value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton></td>
 	</tr>
 	</table>
 </h:form>

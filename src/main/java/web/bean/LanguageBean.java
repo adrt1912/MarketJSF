@@ -124,5 +124,12 @@ public class LanguageBean implements Serializable {
 	public String getPassText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("Acces.password");
 	}
-
+	public String getMySalesText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("QuerySaleGUI.MySales");
+	}
+	
+	public String getOtherSalesText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("QuerySaleGui.OtherSales");
+	}
+	
 }

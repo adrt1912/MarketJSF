@@ -79,7 +79,10 @@ public class AccountBean implements Serializable{
 	public String register() {
 		//Crea una cuenta nueva en caso de qeu no exista, nos lo dice el metodo createaccount, si se crea se guarda
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
-
+		if(email==""||email==null||!email.contains("@")) {
+			FacesContext.getCurrentInstance().addMessage("form:email", new FacesMessage("El email ha de tener un @"));
+			return"";
+		}
 		int r=facade.createAccount(email, name, pass, true);
 		if(r!=0) {
 			User s=new User(email);
