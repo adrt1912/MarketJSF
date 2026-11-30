@@ -22,27 +22,50 @@
 		</td>	
 	</tr>
 	<tr>
-		
-			<td><h:outputText value="#{LanguageBean.tituloText}"></h:outputText></td>
-			<td><h:outputText value="#{querySale.saleSeleccionado.title}"></h:outputText></td>
+		<td>
+			<h4><h:outputText value="#{LanguageBean.tituloText}"></h:outputText></h4>
+		</td>
+		<td>
+			<h:outputText value="#{querySale.saleSeleccionado.title}"></h:outputText>
+		</td>
 	</tr>
+	
 	<tr>
-		<td><h:outputText value="#{LanguageBean.descripcionText}"></h:outputText></td>
-		<td><h:outputText value="#{querySale.saleSeleccionado.description}"></h:outputText></td>
+		<td>
+			<h4><h:outputText value="#{LanguageBean.descripcionText}"></h:outputText></h4>
+		</td>
+		<td>
+			<h:outputText value="#{querySale.saleSeleccionado.description}"></h:outputText>
+		</td>
 	</tr>
+	
 	<tr>
-		<td><h:outputText value="#{LanguageBean.precioText}"></h:outputText></td>
-		<td><h:outputText value="#{querySale.saleSeleccionado.price}"></h:outputText></td>
+		<td>
+			<h4><h:outputText value="#{LanguageBean.precioText}"></h:outputText></h4>
+		</td>
+		<td>
+			<h:outputText value="#{querySale.saleSeleccionado.price}"></h:outputText>
+		</td>
 	</tr>
+	
 	<tr>
-		<td><h:outputText value="#{LanguageBean.statusText}"></h:outputText></td>
-		<td><h:outputText value="#{querySale.status}"></h:outputText></td>
+		<td>
+			<h4><h:outputText value="#{LanguageBean.statusText}"></h:outputText></h4>
+		</td>
+		<td>	
+			<h:outputText value="#{querySale.status}"></h:outputText>
+		</td>
 	</tr>
+	
 	<tr>
-		<td><h:outputText value="#{LanguageBean.fechaText}"></h:outputText></td>
-		<td><h:outputText value="#{querySale.parseDate}"></h:outputText></td>
+		<td>
+			<h4><h:outputText value="#{LanguageBean.fechaText}"></h:outputText></h4>
+		</td>
+		<td>
+			<h:outputText value="#{querySale.parseDate}"></h:outputText>
+		</td>
 	</tr>
-
+	
 	<tr>
 		<td>
 			<h:commandButton value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton>

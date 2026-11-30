@@ -73,7 +73,7 @@
 		</tr>
 		
 		<tr>
-			<td><h3><h:outputText value="#{LanguageBean.statusText}"></h:outputText></h3></td>
+			<td><h4><h:outputText value="#{LanguageBean.statusText}"></h:outputText></h4></td>
 				<td><h:selectOneMenu value="#{CreateSale.status}"
 						>
 				<f:selectItems value="#{CreateSale.tipoStatus}"/>
@@ -83,6 +83,10 @@
 		</tr>
 		
 		<tr>	
+			<td>
+				<h4><h:outputText value="#{LanguageBean.imageText}"></h:outputText></h4>
+			</td>
+		
 			<td>	
 				<h:inputFile value="#{CreateSale.archivo}" id="campoArchivo"></h:inputFile>	
 			</td>

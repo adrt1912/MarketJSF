@@ -135,7 +135,7 @@ public class CreateSaleBean implements Serializable{
 				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.SaleAlreadyExist")));
 			}catch(Exception e) {
 				e.printStackTrace();
-				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Otro error al crear")));
+				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorFileNotUploadedException")));
 			}
 	}
 	

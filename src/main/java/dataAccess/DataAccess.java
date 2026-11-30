@@ -91,7 +91,7 @@ public class DataAccess  {
 			
 			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 1, 2,  today, null);
 			seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",2,  2,  today, null);
-			seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 175, 1,  today, null);
+			seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 1, 1,  today, null);
 
 
 			seller2.addSale("imac 27", "7 urte, dena ondo dabil", 1, 200,today, null);
