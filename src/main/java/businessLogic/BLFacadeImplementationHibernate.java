@@ -1,12 +1,15 @@
 package businessLogic;
+import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
 import java.util.Date;
 import java.util.List;
 
+import javax.imageio.ImageIO;
 import javax.jws.WebMethod;
-import javax.jws.WebService;
 
-import dataAccess.DataAccess;
+import dataAccess.HibernateDataAccess;
 import domain.Sale;
 import domain.Seller;
 import domain.User;
@@ -14,41 +17,32 @@ import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 
-import java.awt.image.BufferedImage;
-import java.awt.Image;
-import javax.imageio.ImageIO;
-import java.io.IOException;
-
 
 /**
  * It implements the business logic as a web service.
  */
-@WebService(endpointInterface = "businessLogic.BLFacade")
-public class BLFacadeImplementation  implements BLFacade {
+public class BLFacadeImplementationHibernate  implements BLFacade {
 	 private static final int baseSize = 160;
 
 		private static final String basePath="src/main/resources/images/";
-	DataAccess dbManager;
+	HibernateDataAccess dbManager;
 
-	public BLFacadeImplementation()  {		
-		System.out.println("Creating BLFacadeImplementation instance");
-		dbManager=new DataAccess();		
+	public BLFacadeImplementationHibernate()  {		
+		System.out.println("Creating BLFacadeImplementationHibernate instance");
+		dbManager=new HibernateDataAccess();		
 	}
 	
-    public BLFacadeImplementation(DataAccess da)  {
+    public BLFacadeImplementationHibernate(HibernateDataAccess da)  {
 		System.out.println("Creating BLFacadeImplementation instance with DataAccess parameter");
 		dbManager=da;		
 	}
     
-
 	/**
 	 * {@inheritDoc}
 	 */
    @WebMethod
 	public Sale createSale(String title, String description,int status, float price, Date pubDate, String sellerEmail, File file) throws  ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
-		dbManager.open();
-		Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);		
-		dbManager.close();
+		Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);
 		return product;
    };
 	
@@ -57,20 +51,21 @@ public class BLFacadeImplementation  implements BLFacade {
     */
 	@WebMethod 
 	public List<Sale> getSales(String desc){
-		dbManager.open();
 		List<Sale>  rides=dbManager.getSales(desc);
-		dbManager.close();
 		return rides;
 	}
 	
+	
+	public List<Sale> getPublishedSalesByEmail(String email, boolean igual){
+		   
+		   return dbManager.getPublishedSalesByEmail(email, igual);
+	}
 	/**
 	    * {@inheritDoc}
 	    */
 		@WebMethod 
 		public List<Sale> getPublishedSales(String desc, Date pubDate) {
-			dbManager.open();
 			List<Sale>  rides=dbManager.getPublishedSales(desc,pubDate);
-			dbManager.close();
 			return rides;
 		}
 	/**
@@ -80,21 +75,12 @@ public class BLFacadeImplementation  implements BLFacade {
 		return dbManager.getFile(fileName);
 	}
 
-    
-	public void close() {
-		DataAccess dB4oManager=new DataAccess();
-		dB4oManager.close();
-
-	}
-
 	/**
 	 * {@inheritDoc}
 	 */
     @WebMethod	
 	 public void initializeBD(){
-    	dbManager.open();
 		dbManager.initializeDB();
-		dbManager.close();
 	}
     /**
 	 * {@inheritDoc}
@@ -113,9 +99,7 @@ public class BLFacadeImplementation  implements BLFacade {
     
     @WebMethod
     public Seller isLogged(String email, String password) {
-        dbManager.open();
         User u = dbManager.browseUser(email);
-        dbManager.close();
         if (u instanceof Seller && u.checkLogin(password)) {
             return (Seller) u;
         }
@@ -139,9 +123,7 @@ public class BLFacadeImplementation  implements BLFacade {
     	}*/
     	newUser=new Seller(email,name,pass);
     	tipo=2;
-    	dbManager.open();
     	boolean anadido = dbManager.addUser(newUser);
-    	dbManager.close();
     	if(anadido) {
     		res=tipo;
     	}
@@ -153,9 +135,7 @@ public class BLFacadeImplementation  implements BLFacade {
     public int makeLogin(String email, String password) {
     	
     	int tipo = 0;
-    	dbManager.open();
     	User u = dbManager.browseUser(email);
-    	dbManager.close();
     	if(u!=null) {
     		boolean exito = u.checkLogin(password);
     		if(exito) {
@@ -169,7 +149,6 @@ public class BLFacadeImplementation  implements BLFacade {
     	}
     	return tipo;
     }
-
 
 }
 

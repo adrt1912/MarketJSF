@@ -44,41 +44,24 @@ public class QuerySaleBean implements Serializable{
 	}
 	
 	public void mostrarFiltrado() {
-		List<Sale> listaTotal=new ArrayList<Sale>(productos);
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+		List<Sale> listaTotal=facade.getSales(paramBusqueda);
 		productos.clear();
-
-		for(int i=0;i<listaTotal.size();i++) {
-			Sale s=listaTotal.get(i); 
-			if(s.getTitle().contains(paramBusqueda)) {
-				productos.add(s);
-			}
-		}
+		productos.addAll(listaTotal);
 	}
 	
 	public void filtrarMisVentas(String email) {
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
-		List<Sale> listaTotal=facade.getSales("");
+		List<Sale> listaTotal=facade.getPublishedSalesByEmail(email, true);
 		productos.clear();
-
-		for(int i=0;i<listaTotal.size();i++) {
-			Sale s=listaTotal.get(i); 
-			if(s.getSeller().getEmail().equals(email)) {
-				productos.add(s);
-			}
-		}
+		productos.addAll(listaTotal);
 	}
 	
 	public void filtrarOtrasVentas(String email) {
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
-		List<Sale> listaTotal=facade.getSales("");
+		List<Sale> listaTotal=facade.getPublishedSalesByEmail(email, false);
 		productos.clear();
-
-		for(int i=0;i<listaTotal.size();i++) {
-			Sale s=listaTotal.get(i); 
-			if(!s.getSeller().getEmail().equals(email)) {
-				productos.add(s);
-			}
-		}
+		productos.addAll(listaTotal);
 	}
 	
 	public String itemSelect() {

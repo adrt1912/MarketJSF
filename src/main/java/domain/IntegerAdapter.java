@@ -1,6 +1,4 @@
-package domain;
-
-import javax.xml.bind.annotation.adapters.XmlAdapter;
+/*package domain;
 
 public class IntegerAdapter extends XmlAdapter<String, Integer> {
     
@@ -13,4 +11,4 @@ public class IntegerAdapter extends XmlAdapter<String, Integer> {
          
         return number.toString();
     }
-}
+}*/

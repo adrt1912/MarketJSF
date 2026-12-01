@@ -2,8 +2,10 @@ package web.bean;
 import java.io.File;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
 
 import org.primefaces.event.SelectEvent;
@@ -33,7 +35,7 @@ public class CreateSaleBean implements Serializable{
 	private File archivoDeCrear;
 	
 	public CreateSaleBean() {
-		this.tipoStatus = Utils.getStatus();
+		this.tipoStatus = getStatusString();
 		this.status=tipoStatus.get(0);
 	}
 
@@ -156,6 +158,23 @@ public class CreateSaleBean implements Serializable{
 
 	public void setArchivo(Part archivo) {
 		this.archivo = archivo;
+	}
+	
+	//De la clase del gui, solo para obtener lso estados del producto
+	public static ArrayList<String> getStatusString() {
+		String lang=Locale.getDefault().getLanguage();
+		if (lang.compareTo("en")==0) 
+			return new ArrayList<String>(Arrays.asList("New","Very Good","Acceptable","Very Used"));
+		if (lang.compareTo("es")==0) 
+			return new ArrayList<String>(Arrays.asList("Nuevo","Muy Bueno","Aceptable","Lo ha dado todo"));
+		if (lang.compareTo("eus")==0) 
+			return new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
+		return null;
+	}
+	public static String getStatus(int t) {
+		ArrayList<String> status=getStatusString();
+		if(status!=null) return status.get(t);
+		return "";
 	}
 	
 }

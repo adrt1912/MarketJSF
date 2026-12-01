@@ -1,8 +1,8 @@
 package web.bean;
 
 import businessLogic.BLFacade;
-import businessLogic.BLFacadeImplementation;
-import dataAccess.DataAccess;
+import businessLogic.BLFacadeImplementationHibernate;
+import dataAccess.HibernateDataAccess;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Named;
 
@@ -14,7 +14,7 @@ public class BLFacadeBean {
     //Se crea un facadeInterface por aplicacin para usarlo sino no se como crear ventas
     public BLFacadeBean() {
         try {
-            facadeInterface = new BLFacadeImplementation(new DataAccess());
+            facadeInterface = new BLFacadeImplementationHibernate(new HibernateDataAccess());
         } catch (Exception e) {
             e.printStackTrace();
         }

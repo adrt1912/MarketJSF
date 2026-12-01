@@ -1,20 +1,15 @@
 package domain;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Inheritance;
-import javax.persistence.InheritanceType;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlID;
-
-@XmlAccessorType(XmlAccessType.FIELD)
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+//La he traido por si acaso, por si se hace lo de buyer y seller separarlos 
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
 public class User {
 
-	@XmlID
-	@Id
+@Id
 	private String email;
 	private String name;
 	private String password;
@@ -23,9 +18,7 @@ public class User {
 		this.email = email;
 	}
 
-	public User() {
-		super();
-	}
+	public User() {}
 
 	public String getName() {
 		return name;
@@ -59,6 +52,6 @@ public class User {
 		return this.password.equals(password);
 	}
 	
-	
+
 
 }

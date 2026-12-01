@@ -6,13 +6,13 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import javax.persistence.*;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlID;
-import javax.xml.bind.annotation.XmlIDREF;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToMany;
 
-@XmlAccessorType(XmlAccessType.FIELD)
+
+
 @Entity
 public class Seller extends User implements Serializable {
 	
@@ -21,11 +21,9 @@ public class Seller extends User implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	 
-	//private String email;
-	//private String name; 
-	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
-	private List<Sale> sales=new ArrayList<Sale>();
+	
+	@OneToMany(fetch=FetchType.EAGER,cascade=CascadeType.PERSIST)
+	private List<Sale> sales=new ArrayList<>();
 
 	public Seller() {
 		super();

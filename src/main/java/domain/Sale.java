@@ -1,26 +1,29 @@
 package domain;
 
 import java.awt.image.BufferedImage;
-import java.io.*;
+import java.io.File;
+import java.io.IOException;
+import java.io.Serializable;
 import java.util.Date;
 
 import javax.imageio.ImageIO;
-import javax.persistence.*;
-import javax.xml.bind.annotation.XmlAccessType;
-import javax.xml.bind.annotation.XmlAccessorType;
-import javax.xml.bind.annotation.XmlID;
-import javax.xml.bind.annotation.adapters.XmlJavaTypeAdapter;
+import javax.jdo.annotations.Unique;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
-@SuppressWarnings("serial")
-@XmlAccessorType(XmlAccessType.FIELD)
 @Entity
 public class Sale implements Serializable {
-	@XmlID
-	@Id 
-	@XmlJavaTypeAdapter(IntegerAdapter.class)
-	@GeneratedValue
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY) 
 	private Integer saleNumber;
+	@Unique
 	private String title;
 	private String description;
 	private int  status;
@@ -28,11 +31,10 @@ public class Sale implements Serializable {
 	private Date pubDate;
 	private String fileName;
 	
+	@ManyToOne(fetch=FetchType.EAGER,cascade=CascadeType.REFRESH)
 	private Seller seller;  
 	
-	public Sale(){
-		super();
-	}
+	public Sale(){}
 		
 	public Sale(String title, String description, int status, float price, Date pubDate, File file, Seller seller) {
 		super();
@@ -191,7 +193,7 @@ public class Sale implements Serializable {
 	 * 
 	 * @return the associated seller
 	 */
-	public Seller getSeller() {
+	public User getSeller() {
 		return seller;
 	}
 
