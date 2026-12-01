@@ -11,6 +11,7 @@ import domain.Sale;
 import domain.Seller;
 import domain.User;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 public class HibernateDataAccess {
@@ -19,7 +20,58 @@ public class HibernateDataAccess {
 	public HibernateDataAccess() {
 		initializeDB();
 	}
+	public void initializeDB() {
+		
+		EntityManager em=JPAUtil.getEntityManager();
+		em.getTransaction().begin();
 
+		try { 
+			
+			//Create products 
+			Date today = UtilDate.trim(new Date());
+	
+			//Se comprueba si ya estan, si no lo estan se crean
+	       if(browseUser("seller1@gmail.com")==null) {
+				Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez","1234");
+				
+				seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 1, 2,  today, null);
+				seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",2,  2,  today, null);
+				seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 1, 1,  today, null);
+
+				em.persist(seller1);
+	       }
+	       
+	       if(browseUser("seller2@gmail.com")==null) {
+				Seller seller2=new Seller("seller2@gmail.com","Ane Gaztañaga","1234");
+				seller2.addSale("imac 27", "7 urte, dena ondo dabil", 1, 200,today, null);
+				seller2.addSale("iphone 17", "oso gutxi erabilita", 2, 400, today, null);
+				seller2.addSale("orbea mendiko bizikleta", "29\" 10 urte, mantenua behar du", 3,225, today, null);
+				seller2.addSale("polar kilor erlojua", "Vantage M, ondo dago", 3, 30, today, null);
+
+		
+	 			em.persist(seller2);
+	 	    }
+	       
+	       if(browseUser("seller3@gmail.com")==null) {
+				Seller seller3=new Seller("seller3@gmail.com","Test Seller","1234");
+				seller3.addSale("sukaldeko mahaia", "1.8*0.8, 4 aulkiekin. Prezio finkoa", 3,45, today, null);
+
+	 			em.persist(seller3);
+	 	    }
+	
+			em.getTransaction().commit();
+			System.out.println("Db initialized");
+		}
+		catch (Exception e){
+			if(em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}		
+			e.printStackTrace();
+		}finally {
+			em.close();
+		}
+	}
+	
 	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, File file) {
 		// TODO Auto-generated method stub
 		
@@ -91,11 +143,10 @@ public class HibernateDataAccess {
 			if(em.getTransaction().isActive()) {
 				em.getTransaction().rollback();
 			}
-			
+			return null;
 		}finally {
 			em.close();
 		}
-		return null;
 	}
 
 	public BufferedImage getFile(String fileName) {
@@ -121,61 +172,45 @@ public class HibernateDataAccess {
 			return listaResult;			
 			
 		}catch(Exception e) {
-			
+			if(em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			return null;
 		}finally {
 			em.close();
 		}
-		return null;
-		
 	}
-
-	public void initializeDB() {
-		
+	
+	//Borra una sale por id, primero la busca y luego la borra
+	public boolean deleteSale(Integer id,String emailUser) {
 		EntityManager em=JPAUtil.getEntityManager();
-		em.getTransaction().begin();
-
-		try { 
+		try {
+			em.getTransaction().begin();
+			Seller seller=em.find(Seller.class, emailUser);
 			
-			//Create products
-			Date today = UtilDate.trim(new Date());
-	
-			//Se comprueba si ya estan, si no lo estan se crean
-	       if(browseUser("seller1@gmail.com")==null) {
-				Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez","1234");
-				
-				seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 1, 2,  today, null);
-				seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",2,  2,  today, null);
-				seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 1, 1,  today, null);
+			Query tq=em.createQuery("delete from Sale s where s.saleNumber=:id and seller=:seller");
+			tq.setParameter("id", id);
+			tq.setParameter("seller", seller);
+			int numAfected=tq.executeUpdate();
 
-				em.persist(seller1);
-	       }
-	       
-	       if(browseUser("seller2@gmail.com")==null) {
-				Seller seller2=new Seller("seller2@gmail.com","Ane Gaztañaga","1234");
-				seller2.addSale("imac 27", "7 urte, dena ondo dabil", 1, 200,today, null);
-				seller2.addSale("iphone 17", "oso gutxi erabilita", 2, 400, today, null);
-				seller2.addSale("orbea mendiko bizikleta", "29\" 10 urte, mantenua behar du", 3,225, today, null);
-				seller2.addSale("polar kilor erlojua", "Vantage M, ondo dago", 3, 30, today, null);
+			//Todo bien
+			if(numAfected==1) {
 
-		
-	 			em.persist(seller2);
-	 	    }
-	       
-	       if(browseUser("seller3@gmail.com")==null) {
-				Seller seller3=new Seller("seller3@gmail.com","Test Seller","1234");
-				seller3.addSale("sukaldeko mahaia", "1.8*0.8, 4 aulkiekin. Prezio finkoa", 3,45, today, null);
-
-	 			em.persist(seller3);
-	 	    }
-	
-			em.getTransaction().commit();
-			System.out.println("Db initialized");
-		}
-		catch (Exception e){
+				em.getTransaction().commit();
+				return true;
+			}
+			else {
+				//Se han borrado de más o ninguno
+				em.getTransaction().rollback();
+				return false;
+			}
+			
+		}catch(Exception e) {
+			e.printStackTrace();
 			if(em.getTransaction().isActive()) {
 				em.getTransaction().rollback();
-			}		
-			e.printStackTrace();
+			}
+			return false;
 		}finally {
 			em.close();
 		}

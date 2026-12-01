@@ -66,7 +66,10 @@ public interface BLFacade  {
 		
 	@WebMethod public Image downloadImage(String imageName);
 	
-	public List<Sale> getPublishedSalesByEmail(String email, boolean igual);	
+	public List<Sale> getPublishedSalesByEmail(String email, boolean igual);
+	
+	
+	public boolean deleteSale(Integer numberId,String emailUser);
 	
 	//Métodos sacados del proyecto del año pasado
 	

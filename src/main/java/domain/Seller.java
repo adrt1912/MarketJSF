@@ -22,7 +22,7 @@ public class Seller extends User implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	
-	@OneToMany(fetch=FetchType.EAGER,cascade=CascadeType.PERSIST)
+	@OneToMany(fetch=FetchType.EAGER,mappedBy="seller",cascade=CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<>();
 
 	public Seller() {
@@ -81,6 +81,7 @@ public class Seller extends User implements Serializable {
 	public Sale addSale(String title, String description, int status, float price,  Date pubDate, File file)  {
 		
 		Sale sale=new Sale(title, description, status, price,  pubDate, file, this);
+		sale.setSeller(this);
         sales.add(sale);
         return sale;
 	}

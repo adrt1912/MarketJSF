@@ -68,13 +68,22 @@
 	
 	<tr>
 		<td>
+			<h:commandButton styleClass ="danger" value="#{LanguageBean.deleteText}" action="#{querySale.deleteSale(AccountBean.sellerLoged.email)}"></h:commandButton>
+		</td>
+		<td>
+			<h:outputText id="errorDelete" style="color:red"></h:outputText>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
 			<h:commandButton value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton>
 		</td>
 	</tr>
 	
 	</table>
 </h:form>
-<h:messages id="mensajes" style="color:blue" />
+<h:messages id="mensajes" style="color:red" />
 </h:body>
 </f:view>
 </html>

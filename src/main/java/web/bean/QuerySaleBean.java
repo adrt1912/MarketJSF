@@ -4,18 +4,19 @@ import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import businessLogic.BLFacade;
-import configuration.UtilDate;
 import domain.Sale;
-import jakarta.enterprise.context.RequestScoped;
+import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 @Named("querySale")
-@RequestScoped
+@SessionScoped
 public class QuerySaleBean implements Serializable{
 
 	private String paramBusqueda;
@@ -79,6 +80,30 @@ public class QuerySaleBean implements Serializable{
 	public String getParseDate() {
 		return new SimpleDateFormat("dd-MM-yyyy").format(saleSeleccionado.getPublicationDate());
 	}
+	
+	public String deleteSale(String emailUserUsando) {
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+
+		try{
+			boolean result = facade.deleteSale(saleSeleccionado.getSaleNumber(),emailUserUsando);
+			
+			if(result) {
+				setProductos(facade.getSales(""));
+				saleSeleccionado = null;
+
+				return "cancel";
+			}
+			else {
+				FacesContext.getCurrentInstance().addMessage("form:errorDelete", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGui.ErrorNoDelete")));				
+				return "";
+			}
+		}catch(Exception e) {
+			FacesContext.getCurrentInstance().addMessage("form:errorDelete", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGui.ErrorNoDelete")));
+			e.printStackTrace();
+			return "";
+		}
+	}
+	
 	
 	//Para obtener el nombre del estado, ya que de normal se guarrda como un numero
 	public String getStatus() {

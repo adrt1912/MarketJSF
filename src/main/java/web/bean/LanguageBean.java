@@ -132,4 +132,8 @@ public class LanguageBean implements Serializable {
 		return ResourceBundle.getBundle("Etiquetas").getString("QuerySaleGui.OtherSales");
 	}
 	
+	public String getDeleteText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.Delete");
+	}
+	
 }

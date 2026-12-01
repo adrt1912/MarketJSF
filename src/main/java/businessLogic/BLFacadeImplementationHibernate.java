@@ -37,19 +37,12 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 		dbManager=da;		
 	}
     
-	/**
-	 * {@inheritDoc}
-	 */
-   @WebMethod
+	
 	public Sale createSale(String title, String description,int status, float price, Date pubDate, String sellerEmail, File file) throws  ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
 		Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);
 		return product;
    };
 	
-   /**
-    * {@inheritDoc}
-    */
-	@WebMethod 
 	public List<Sale> getSales(String desc){
 		List<Sale>  rides=dbManager.getSales(desc);
 		return rides;
@@ -58,34 +51,27 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 	
 	public List<Sale> getPublishedSalesByEmail(String email, boolean igual){
 		   
-		   return dbManager.getPublishedSalesByEmail(email, igual);
+		return dbManager.getPublishedSalesByEmail(email, igual);
 	}
-	/**
-	    * {@inheritDoc}
-	    */
-		@WebMethod 
-		public List<Sale> getPublishedSales(String desc, Date pubDate) {
-			List<Sale>  rides=dbManager.getPublishedSales(desc,pubDate);
-			return rides;
-		}
-	/**
-	    * {@inheritDoc}
-	    */
-	@WebMethod public BufferedImage getFile(String fileName) {
+
+	public List<Sale> getPublishedSales(String desc, Date pubDate) {
+		List<Sale>  rides=dbManager.getPublishedSales(desc,pubDate);
+		return rides;
+	}
+		
+	public boolean deleteSale(Integer numberId,String emailUser) {
+		return dbManager.deleteSale(numberId,emailUser);
+	}
+		
+	public BufferedImage getFile(String fileName) {
 		return dbManager.getFile(fileName);
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
-    @WebMethod	
-	 public void initializeBD(){
+	public void initializeBD(){
 		dbManager.initializeDB();
 	}
-    /**
-	 * {@inheritDoc}
-	 */
-    @WebMethod public Image downloadImage(String imageName) {
+    
+     public Image downloadImage(String imageName) {
         File image = new File(basePath+imageName);
         try {
             return ImageIO.read(image);
@@ -97,7 +83,7 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 
     //Metodos del proyecto del año asado
     
-    @WebMethod
+   
     public Seller isLogged(String email, String password) {
         User u = dbManager.browseUser(email);
         if (u instanceof Seller && u.checkLogin(password)) {
@@ -144,7 +130,6 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
     			}else {
     				tipo = 1;
     			}
-    			
     		}
     	}
     	return tipo;

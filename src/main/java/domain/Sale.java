@@ -7,7 +7,6 @@ import java.io.Serializable;
 import java.util.Date;
 
 import javax.imageio.ImageIO;
-import javax.jdo.annotations.Unique;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -23,7 +22,6 @@ public class Sale implements Serializable {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY) 
 	private Integer saleNumber;
-	@Unique
 	private String title;
 	private String description;
 	private int  status;
