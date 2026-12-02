@@ -19,6 +19,7 @@ import jakarta.persistence.ManyToOne;
 @Entity
 public class Sale implements Serializable {
 	
+	private static final long serialVersionUID = 1L;
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY) 
 	private Integer saleNumber;
@@ -191,7 +192,7 @@ public class Sale implements Serializable {
 	 * 
 	 * @return the associated seller
 	 */
-	public User getSeller() {
+	public Seller getSeller() {
 		return seller;
 	}
 
@@ -217,9 +218,5 @@ public class Sale implements Serializable {
 	public String toString(){
 		return saleNumber+";"+title+";"+price;  
 	}
-
-
-
-
 	
 }

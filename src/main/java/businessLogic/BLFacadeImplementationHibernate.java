@@ -7,7 +7,6 @@ import java.util.Date;
 import java.util.List;
 
 import javax.imageio.ImageIO;
-import javax.jws.WebMethod;
 
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
@@ -22,10 +21,9 @@ import exceptions.SaleAlreadyExistException;
  * It implements the business logic as a web service.
  */
 public class BLFacadeImplementationHibernate  implements BLFacade {
-	 private static final int baseSize = 160;
 
-		private static final String basePath="src/main/resources/images/";
-	HibernateDataAccess dbManager;
+	private static final String basePath="src/main/resources/images/";
+	private HibernateDataAccess dbManager;
 
 	public BLFacadeImplementationHibernate()  {		
 		System.out.println("Creating BLFacadeImplementationHibernate instance");
@@ -33,7 +31,7 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 	}
 	
     public BLFacadeImplementationHibernate(HibernateDataAccess da)  {
-		System.out.println("Creating BLFacadeImplementation instance with DataAccess parameter");
+		System.out.println("Creating BLFacadeImplementationHibernate instance with HibernateDataAccess parameter");
 		dbManager=da;		
 	}
     
@@ -41,11 +39,11 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 	public Sale createSale(String title, String description,int status, float price, Date pubDate, String sellerEmail, File file) throws  ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
 		Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);
 		return product;
-   };
+   }
 	
 	public List<Sale> getSales(String desc){
-		List<Sale>  rides=dbManager.getSales(desc);
-		return rides;
+		List<Sale>  sales=dbManager.getSales(desc);
+		return sales;
 	}
 	
 	
@@ -55,8 +53,8 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 	}
 
 	public List<Sale> getPublishedSales(String desc, Date pubDate) {
-		List<Sale>  rides=dbManager.getPublishedSales(desc,pubDate);
-		return rides;
+		List<Sale>  sales=dbManager.getPublishedSales(desc,pubDate);
+		return sales;
 	}
 		
 	public boolean deleteSale(Integer numberId,String emailUser) {
@@ -92,7 +90,6 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
         return null;
     }
     
-    
     public int createAccount(String email, String name, String pass, boolean seller) {
     	
     	int tipo;
@@ -115,24 +112,6 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
     	}
     	
     	return res;
-    }
-    
-    //0: no añadido; 1: buyer ; 2:seller
-    public int makeLogin(String email, String password) {
-    	
-    	int tipo = 0;
-    	User u = dbManager.browseUser(email);
-    	if(u!=null) {
-    		boolean exito = u.checkLogin(password);
-    		if(exito) {
-    			if (u instanceof Seller) {
-    				tipo = 2;
-    			}else {
-    				tipo = 1;
-    			}
-    		}
-    	}
-    	return tipo;
     }
 
 }

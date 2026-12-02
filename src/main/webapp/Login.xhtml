@@ -14,11 +14,11 @@
 
 <h:form>
 <table>
-	<p>
-		<h2>
-			<h:outputText value="#{LanguageBean.logInText}"></h:outputText>
-		</h2>
-	</p>
+	<tr>
+		
+		<h2><h:outputText value="#{LanguageBean.logInText}"></h:outputText></h2>
+	
+	</tr>
 	<tr>
 		<td>
 			
@@ -39,7 +39,7 @@
 			<h3><h:outputText value="#{LanguageBean.passText}"></h:outputText></h3>
 		</td>
 		<td>
-			<h:inputSecret value="#{AccountBean.pass}"   id="pass"
+			<h:inputSecret value="#{AccountBean.pass}"   id="pass" required="true"
 					requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputSecret>
 		</td>
 		<td>
@@ -49,7 +49,7 @@
 	<tr>
 		<td>
 		<h:commandButton value="#{LanguageBean.logInText}" action="#{AccountBean.login}"></h:commandButton>
-		<h:commandButton value='#{LanguageBean.cancelText}' action='#{AccountBean.cancel}' immediate="true"></h:commandButton>
+		<h:commandButton value="#{LanguageBean.cancelText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
 		</td>
 	</tr>
 	<tr>

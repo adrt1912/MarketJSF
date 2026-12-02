@@ -19,15 +19,23 @@ import jakarta.inject.Named;
 @SessionScoped
 public class QuerySaleBean implements Serializable{
 
+	//Para el serialziable
+	private static final long serialVersionUID = 1L;
+	
+	//Los atributos, el parametro de filtro
 	private String paramBusqueda;
+	//El sale que se entra a ver mas
 	private Sale saleSeleccionado;
+	//La lista de productos que se muestran
 	private List<Sale> productos=new ArrayList<Sale>();
 	
+	//Al cargar se cogen todos los productos
 	public QuerySaleBean() {
 		BLFacade facade = BLFacadeBean.getBusinessLogic();
 		setProductos(facade.getSales(""));
 	}
 
+	//Getters y setters
 	public String getParamBusqueda() {
 		return paramBusqueda;
 	}
@@ -43,32 +51,6 @@ public class QuerySaleBean implements Serializable{
 	public void setProductos(List<Sale> usuarios) {
 		this.productos = usuarios;
 	}
-	
-	public void mostrarFiltrado() {
-		BLFacade facade=BLFacadeBean.getBusinessLogic();
-		List<Sale> listaTotal=facade.getSales(paramBusqueda);
-		productos.clear();
-		productos.addAll(listaTotal);
-	}
-	
-	public void filtrarMisVentas(String email) {
-		BLFacade facade=BLFacadeBean.getBusinessLogic();
-		List<Sale> listaTotal=facade.getPublishedSalesByEmail(email, true);
-		productos.clear();
-		productos.addAll(listaTotal);
-	}
-	
-	public void filtrarOtrasVentas(String email) {
-		BLFacade facade=BLFacadeBean.getBusinessLogic();
-		List<Sale> listaTotal=facade.getPublishedSalesByEmail(email, false);
-		productos.clear();
-		productos.addAll(listaTotal);
-	}
-	
-	public String itemSelect() {
-		return "changeViewP";
-	}
-
 	public Sale getSaleSeleccionado() {
 		return saleSeleccionado;
 	}
@@ -81,22 +63,51 @@ public class QuerySaleBean implements Serializable{
 		return new SimpleDateFormat("dd-MM-yyyy").format(saleSeleccionado.getPublicationDate());
 	}
 	
+	//Obtiene los objetos filtrados por el parametro de busqueda
+	public void mostrarFiltrado() {
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+		List<Sale> listaTotal=facade.getSales(paramBusqueda);
+		productos.clear();
+		productos.addAll(listaTotal);
+	}
+	
+	//Obtiene las ventas del usuario registrado
+	public void filtrarMisVentas(String email) {
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+		List<Sale> listaTotal=facade.getPublishedSalesByEmail(email, true);
+		productos.clear();
+		productos.addAll(listaTotal);
+	}
+	
+	//Obtiene las ventas que no son les usuario
+	public void filtrarOtrasVentas(String email) {
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+		List<Sale> listaTotal=facade.getPublishedSalesByEmail(email, false);
+		productos.clear();
+		productos.addAll(listaTotal);
+	}
+
+	//Para borrar la venta
 	public String deleteSale(String emailUserUsando) {
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
 
 		try{
+			//Por si acaso
+			if(saleSeleccionado!=null) {
+			//Le dice a la bd que la borre
 			boolean result = facade.deleteSale(saleSeleccionado.getSaleNumber(),emailUserUsando);
 			
+			//Si lo hace correctamente sale 
 			if(result) {
 				setProductos(facade.getSales(""));
 				saleSeleccionado = null;
-
 				return "cancel";
+				}
 			}
-			else {
-				FacesContext.getCurrentInstance().addMessage("form:errorDelete", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGui.ErrorNoDelete")));				
-				return "";
-			}
+			//Si no puede llegara aqui y dara el mensaje de error
+			FacesContext.getCurrentInstance().addMessage("form:errorDelete", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGui.ErrorNoDelete")));				
+			return "";
+			
 		}catch(Exception e) {
 			FacesContext.getCurrentInstance().addMessage("form:errorDelete", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGui.ErrorNoDelete")));
 			e.printStackTrace();
@@ -114,8 +125,6 @@ public class QuerySaleBean implements Serializable{
 		String lang=Locale.getDefault().toString();
 		if (lang.compareTo("en")==0) 
 			return new ArrayList<String>(Arrays.asList("New","Very Good","Acceptable","Very Used"));
-		if (lang.compareTo("es")==0) 
-			return new ArrayList<String>(Arrays.asList("Nuevo","Muy Bueno","Aceptable","Lo ha dado todo"));
 		if (lang.compareTo("eus")==0) 
 			return new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
 		return new ArrayList<String>(Arrays.asList("Nuevo","Muy Bueno","Aceptable","Lo ha dado todo"));

@@ -12,7 +12,6 @@ import org.primefaces.event.SelectEvent;
 
 import businessLogic.BLFacade;
 import exceptions.SaleAlreadyExistException;
-import gui.Utils;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -24,21 +23,28 @@ import jakarta.servlet.http.Part;
 @SessionScoped
 public class CreateSaleBean implements Serializable{
 
+	//Por el serializable
+	private static final long serialVersionUID = 1L;
+	
+	//Atributos
 	private String titulo;
 	private Date fecha;
 	private float precio;
 	private String descripcion;
 	private String status;
 	private List<String> tipoStatus=new ArrayList<String>();
+	
 	//Para la imagen, Part es lo que guarda el xhtml, y File el que debemos pasar al metodo create Sale
 	private Part archivo;
 	private File archivoDeCrear;
 	
+	//Constructor para que tenga valores el desplegable
 	public CreateSaleBean() {
 		this.tipoStatus = getStatusString();
 		this.status=tipoStatus.get(0);
 	}
 
+	//Getters y setters
 	public String getStatus() {
 		return status;
 	}
@@ -52,6 +58,7 @@ public class CreateSaleBean implements Serializable{
 	public void setTipoStatus(List<String> tipos) {
 		this.tipoStatus=tipos;
 	}
+	//Para el calendario de la fecha
 	public void onDateSelect(SelectEvent event) {
 		this.fecha=(Date) event.getObject();
 		checkFecha();
@@ -93,14 +100,23 @@ public class CreateSaleBean implements Serializable{
 		this.descripcion = descripcion;
 	}
 
+	public Part getArchivo() {
+		return archivo;
+	}
+
+	public void setArchivo(Part archivo) {
+		this.archivo = archivo;
+	}
+
 	public String goBack() {return "cancel";}
 
 	public void bajarImagen() {
 	
 	}
 	
+	//Crear un sale, recibe el email del seller por parametro
 	public void createSale(String email) {
-		
+		//Comprueba qeu hay fecha
 		if(checkFecha())
 			try {
 				//El xhtml al guardar el boton inputFile guarda un objeto Part
@@ -116,12 +132,13 @@ public class CreateSaleBean implements Serializable{
 					//Se obtiene el buisness logic y se inserta, si todo bien se muestra un mensaje
 					
 					//Guadra la foto en el codigo para luego poder usarla para mostrar
-					new File("src/main/resources/images").mkdirs(); // 1. Evita el FileNotFoundException
+					new File("src/main/resources/images").mkdirs(); 
 					BLFacade facade = BLFacadeBean.getBusinessLogic();
 					
 					facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, email, archivoDeCrear);
 					FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
-					//Se reinician los valores para la imagen
+				
+					//Se reinician los valores
 					setArchivo(null);
 					archivoDeCrear=null;
 					setTitulo(null);
@@ -136,11 +153,13 @@ public class CreateSaleBean implements Serializable{
 				e1.printStackTrace();
 				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.SaleAlreadyExist")));
 			}catch(Exception e) {
+				//Si hay otro error
 				e.printStackTrace();
-				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorFileNotUploadedException")));
+				FacesContext.getCurrentInstance().addMessage(null,new FacesMessage("Error"));
 			}
 	}
 	
+	//Comprueba qeu hay fecha rellenada o si es correcta
 	public boolean checkFecha() {
 		if(fecha==null) {
 			FacesContext.getCurrentInstance().addMessage("form:campoFecha", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.DateNull")));
@@ -152,24 +171,15 @@ public class CreateSaleBean implements Serializable{
 		return true;
 	}
 
-	public Part getArchivo() {
-		return archivo;
-	}
-
-	public void setArchivo(Part archivo) {
-		this.archivo = archivo;
-	}
 	
 	//De la clase del gui, solo para obtener lso estados del producto
 	public static ArrayList<String> getStatusString() {
 		String lang=Locale.getDefault().getLanguage();
 		if (lang.compareTo("en")==0) 
 			return new ArrayList<String>(Arrays.asList("New","Very Good","Acceptable","Very Used"));
-		if (lang.compareTo("es")==0) 
-			return new ArrayList<String>(Arrays.asList("Nuevo","Muy Bueno","Aceptable","Lo ha dado todo"));
 		if (lang.compareTo("eus")==0) 
 			return new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
-		return null;
+		return new ArrayList<String>(Arrays.asList("Nuevo","Muy Bueno","Aceptable","Lo ha dado todo"));
 	}
 	public static String getStatus(int t) {
 		ArrayList<String> status=getStatusString();

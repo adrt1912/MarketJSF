@@ -12,14 +12,20 @@ import jakarta.inject.Named;
 
 @Named("AccountBean")
 @SessionScoped
+/**
+ * Bean del manejo de cuentas, tanto usarla, crear o iniciar sesion
+ */
 public class AccountBean implements Serializable{
 
+	//Por ser serializable
+	private static final long serialVersionUID = 1L;
+	//Atributos
 	private String email;
 	private String pass;
 	private User sellerLoged;
 	private String name;
 
-	
+	//Getters y setters de los atributos
 	public String getEmail() {
 		return email;
 	}
@@ -32,37 +38,6 @@ public class AccountBean implements Serializable{
 	public void setPass(String pass) {
 		this.pass = pass;
 	}
-	
-	public String login() {
-		//Mira si la cuenta existe, si es asi lo guarda 
-		BLFacade facade = BLFacadeBean.getBusinessLogic();
-		Seller logedSeller=facade.isLogged(email, pass);
-		if(logedSeller!=null) {
-			setSellerLoged(logedSeller);
-			setEmail(null);
-			setPass(null);
-			setName(null);
-
-			return "loginOk";
-		}else {
-			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("No se ha podido acceder a la cuenta"));
-			setEmail(null);
-			setPass(null);
-			setName(null);
-
-			return "logedFail";
-		}
-	}
-	
-	public String cancel() {
-		//PAra volver hacia atras borra los campos para que no se guarden
-		setEmail(null);
-		setPass(null);
-		setName(null);
-		setSellerLoged(null);
-		return "cancel";
-	}
-	
 	public User getSellerLoged() {
 		return sellerLoged;
 	}
@@ -76,26 +51,66 @@ public class AccountBean implements Serializable{
 		this.name = name;
 	}
 	
+	//Para no repetir codigo por cada vez
+	private void limpiarCampos() {
+		setEmail(null);
+		setPass(null);
+		setName(null);
+	}
+	
+	//Hace login, mira si esta bien el email y la contraseña y si es asi lo guarda y cambia de pantalla
+	public String login() {
+		//Mira si la cuenta existe, si es asi lo guarda 
+		BLFacade facade = BLFacadeBean.getBusinessLogic();
+		//Lo busca en la bd
+		Seller logedSeller=facade.isLogged(email, pass);
+		
+		//Si lo encuentra lo guarda en la variable y limpia el resto
+		if(logedSeller!=null) {
+			setSellerLoged(logedSeller);
+			limpiarCampos();
+
+			return "loginOk";
+		}else {
+			//Si no limpia el resto y muestra un error
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("No se ha podido acceder a la cuenta"));
+			limpiarCampos();
+
+			return "logedFail";
+		}
+	}
+	
+	//Para volver hacia atras borra los campos para que no se guarden
+	public String cancel() {
+		limpiarCampos();
+		setSellerLoged(null);
+		return "cancel";
+	}
+	
+	//Para registrarse
 	public String register() {
-		//Crea una cuenta nueva en caso de qeu no exista, nos lo dice el metodo createaccount, si se crea se guarda
+		//Crea una cuenta nueva en caso de que no exista, nos lo dice el metodo createaccount, si se crea se guarda
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
-		if(email==""||email==null||!email.contains("@")) {
+		
+		//Comprobacion de errores en email
+		if(email.equals("")||email==null||!email.contains("@")) {
 			FacesContext.getCurrentInstance().addMessage("form:email", new FacesMessage("El email ha de tener un @"));
 			return"";
 		}
+		
 		int r=facade.createAccount(email, name, pass, true);
+		//Si se crea bien devuelve 1 (o 2 si es buyer en duda si hacer) guarda los datos en la varaible y limpia el resto
 		if(r!=0) {
 			User s=new User(email);
 			s.setEmail(email);
 			s.setPassword(pass);
 			s.setName(name);
 			setSellerLoged(s);
-			setEmail(null);
-			setPass(null);
-			setName(null);
+			limpiarCampos();
 
 			return "OkNewAccount";
 		}else {
+			//Si no lo crea da un error
 			FacesContext.getCurrentInstance().addMessage(null,new FacesMessage("No se ha podido"));
 			return "";
 		}

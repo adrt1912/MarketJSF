@@ -9,9 +9,15 @@ import jakarta.inject.Named;
 
 @Named("LanguageBean")
 @SessionScoped
+/**
+ * Este bean solo maneja textos con sus idiomas
+ */
 public class LanguageBean implements Serializable {
 	
 	
+	//Por el serializable
+	private static final long serialVersionUID = 1L;
+
 	public String idiomaEspanol() {
 		Locale.setDefault(new Locale("es"));
 		return "idAct";
@@ -90,7 +96,7 @@ public class LanguageBean implements Serializable {
 	}
 	
 	public String getImageText() {
-		return ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.Image");
+		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.Image");
 	}
 	
 	public String getLogInText() {

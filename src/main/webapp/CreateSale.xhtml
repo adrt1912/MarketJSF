@@ -11,7 +11,7 @@
 </h:head>
 
 <h:body>
-<p>
+
 <h:form id="form" enctype="multipart/form-data">
 	<table>
 		<tr>
@@ -97,8 +97,8 @@
 		
 		<tr>
 			<td>
-			<h:commandButton value="#{LanguageBean.createProductText}" action='#{CreateSale.createSale(AccountBean.sellerLoged.email)}' ></h:commandButton>
-			<h:commandButton value='#{LanguageBean.cancelText}' action='#{CreateSale.goBack}' immediate="true"></h:commandButton>
+			<h:commandButton value="#{LanguageBean.createProductText}" action="#{CreateSale.createSale(AccountBean.sellerLoged.email)}" ></h:commandButton>
+			<h:commandButton value="#{LanguageBean.cancelText}" action="#{CreateSale.goBack}" immediate="true"></h:commandButton>
 			</td>
 		</tr>
 		<tr>
@@ -109,7 +109,7 @@
 		
 	</table>
 </h:form>
-</p>
+
 </h:body>
 </f:view>
 </html>

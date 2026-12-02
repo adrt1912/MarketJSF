@@ -40,26 +40,6 @@ public class Seller extends User implements Serializable {
 		setPassword(pass);
 	}
 	
-	
-	/*public String getEmail() {
-		return email; 	 
-	}
-
-	public void setEmail(String email) {
-		this.email = email;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-	*/
-
-	
-	
 	public String toString(){
 		return getEmail()+";"+getName()+sales;
 	}
@@ -121,7 +101,17 @@ public class Seller extends User implements Serializable {
 		return true;
 	}*/
 
-	public Sale removeSale (String title, String description) {return null;}
+	public boolean removeSale (Sale sale) {
+		return sales.remove(sale);
+	}
+
+	public Sale removeSale(String name, String description) {
+		for (Sale s:sales)
+			if ( s.getTitle().compareTo(name)==0 ) {
+				sales.remove(s);
+				return s;
+			}
 	
-	
+	return null;
+	}
 }

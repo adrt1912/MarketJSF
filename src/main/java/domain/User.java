@@ -1,14 +1,19 @@
 package domain;
 
+import java.io.Serializable;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
 //La he traido por si acaso, por si se hace lo de buyer y seller separarlos 
 @Entity
+//Al ser la superclase de seller se pone esto
 @Inheritance(strategy = InheritanceType.JOINED)
-public class User {
+public class User implements Serializable{
 
+	//Por ser serializable
+	private static final long serialVersionUID = 1L;
 @Id
 	private String email;
 	private String name;
@@ -51,7 +56,4 @@ public class User {
 	public boolean checkLogin(String password) {
 		return this.password.equals(password);
 	}
-	
-
-
 }

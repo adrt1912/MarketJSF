@@ -10,12 +10,15 @@
 </h:head>
 <h:body>
 <h:form>
-	<p>
-		<h1><h:outputText value="Hola #{AccountBean.sellerLoged.name}"/></h1>
-	</p>
-	<p>
-		<h2><h:outputText value="#{LanguageBean.opcion}"/></h2>
-	</p>
+
+	<h1>
+		<h:outputText value="Hola #{AccountBean.sellerLoged.name}"/>
+	</h1>
+	
+	<h2>
+		<h:outputText value="#{LanguageBean.opcion}"/>
+	</h2>
+	
 	<p>
 		<h:commandButton value="#{LanguageBean.createSaleText}" action="okCreate" />
 	</p>
@@ -28,7 +31,7 @@
 		<h:commandButton value="Euskera" action="#{LanguageBean.idiomaEuskera}" immediate="true" styleClass="languageButton"></h:commandButton>
 	</p>
 	<p>
-			<h:commandButton value='#{LanguageBean.logOutText}' action='#{AccountBean.cancel}' immediate="true"></h:commandButton>
+			<h:commandButton value="#{LanguageBean.logOutText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
 	</p>
 </h:form>
 </h:body>

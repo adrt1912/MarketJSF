@@ -21,7 +21,7 @@
 	</tr>
 	<tr>
 		<td>
-			<h:inputText style="widht=320px" id="campobusqueda" value="#{querySale.paramBusqueda}"></h:inputText>	
+			<h:inputText id="campobusqueda" value="#{querySale.paramBusqueda}"></h:inputText>	
 			<h:commandButton value="#{LanguageBean.buttonBuscarText}" action="#{querySale.mostrarFiltrado}"></h:commandButton>
 		</td>
 	</tr>
@@ -35,24 +35,27 @@
 	
 	<tr>
 	   <td>
-		<p:dataTable id="tablaProductos" value="#{querySale.productos}" var="item" 
-			selectionMode="single" rowKey="#{item.saleNumber}" border="1">
-			<p:ajax event="rowSelect"></p:ajax>
-		<f:facet name="header" >#{LanguageBean.infoQuery} </f:facet>
-		<p:column headerText="#{LanguageBean.tituloText}">
-			<h:outputText value="#{item.title}"/>
-		</p:column>
-		<p:column headerText="#{LanguageBean.precioText}">
-			<h:outputText value="#{item.price}"/>			
-		</p:column>
-		<p:column headerText="#{LanguageBean.fechaText}" pattern="dd-MM-yyyy">
-			<h:outputText value="#{item.publicationDate}">
-				<f:convertDateTime pattern="dd-MM-yyyy"></f:convertDateTime>
-			</h:outputText>
-		</p:column>
-		<p:column>
+	   
+			<p:dataTable id="tablaProductos" value="#{querySale.productos}" var="item" selectionMode="single" rowKey="#{item.saleNumber}" border="1">
+				<p:ajax event="rowSelect"></p:ajax>
+			<f:facet name="header" >#{LanguageBean.infoQuery} </f:facet>
 		
-			<h:commandButton value="#{LanguageBean.verMas}" action="#{querySale.itemSelect}">
+			<p:column headerText="#{LanguageBean.tituloText}">
+				<h:outputText value="#{item.title}"/>
+			</p:column>
+		
+			<p:column headerText="#{LanguageBean.precioText}">
+				<h:outputText value="#{item.price}"/>			
+			</p:column>
+			
+			<p:column headerText="#{LanguageBean.fechaText}" pattern="dd-MM-yyyy">
+				<h:outputText value="#{item.publicationDate}">
+					<f:convertDateTime pattern="dd-MM-yyyy"></f:convertDateTime>
+				</h:outputText>
+			</p:column>
+			
+		<p:column>
+			<h:commandButton value="#{LanguageBean.verMas}" action="changeViewP">
 				<f:setPropertyActionListener target="#{querySale.saleSeleccionado}" value="#{item}" />
 			</h:commandButton>
 			

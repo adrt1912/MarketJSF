@@ -8,13 +8,17 @@ import jakarta.inject.Named;
 
 @Named("FacadeBean")
 @ApplicationScoped
+/**
+ * Bean de acceso a la BD y a la fachada
+ */
 public class BLFacadeBean {
     private static BLFacade facadeInterface;
 
-    //Se crea un facadeInterface por aplicacin para usarlo sino no se como crear ventas
     public BLFacadeBean() {
         try {
-            facadeInterface = new BLFacadeImplementationHibernate(new HibernateDataAccess());
+        	if(facadeInterface==null) {
+            facadeInterface = new BLFacadeImplementationHibernate();
+            }
         } catch (Exception e) {
             e.printStackTrace();
         }

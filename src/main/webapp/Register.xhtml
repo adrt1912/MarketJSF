@@ -19,13 +19,14 @@
 			<h2><h:outputText value="#{LanguageBean.registerText}"></h:outputText></h2>
 		</td>
 	</tr>
+	
 	<tr>
 		<td>
 			<h3><h:outputText value="Email"></h:outputText></h3>
 		</td>
+		
 		<td>
-			<h:inputText value="#{AccountBean.email}"  required="true" id="email"
-				requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputText>
+			<h:inputText value="#{AccountBean.email}"  required="true" id="email" requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputText>
 		</td>
 		<td>
 			<h:message id="msgEmail" for="email" style="color:red"></h:message>
@@ -36,10 +37,11 @@
 		<td>
 			<h3><h:outputText value="#{LanguageBean.nameText}"></h:outputText></h3>
 		</td>
+		
 		<td>
-			<h:inputText value="#{AccountBean.name}"  required="true" id="name"
-				requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputText>
+			<h:inputText value="#{AccountBean.name}"  required="true" id="name"	requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputText>
 		</td>
+		
 		<td>
 			<h:message id="msgName" for="name" style="color:red"></h:message>
 		</td>
@@ -49,10 +51,12 @@
 		<td>
 			<h3><h:outputText value="#{LanguageBean.passText}"></h:outputText></h3>
 		</td>
+		
 		<td>
 			<h:inputSecret value="#{AccountBean.pass}" required="true"  id="pass"
 					requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputSecret>
 		</td>
+		
 		<td>
 			<h:message id="msgPass" for="pass" style="color:red"></h:message>
 		</td>
@@ -61,7 +65,7 @@
 	<tr>
 		<td>
 			<h:commandButton value="#{LanguageBean.logInText}" action="#{AccountBean.register}"></h:commandButton>
-			<h:commandButton value='#{LanguageBean.cancelText}' action='#{AccountBean.cancel}' immediate="true"></h:commandButton>
+			<h:commandButton value="#{LanguageBean.cancelText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
 		</td>
 	</tr>
 	
@@ -70,6 +74,7 @@
 		<h:messages id="mensajes" globalOnly="true" style="color:red" />
 		</td>
 	</tr>
+	
 	</table>
 </h:form>
 </h:body>
