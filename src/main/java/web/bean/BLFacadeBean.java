@@ -2,7 +2,6 @@ package web.bean;
 
 import businessLogic.BLFacade;
 import businessLogic.BLFacadeImplementationHibernate;
-import dataAccess.HibernateDataAccess;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Named;
 

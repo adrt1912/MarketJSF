@@ -17,3 +17,16 @@ form{
     margin: 0 6px;
 	
 }
+#campoBusqueda{
+	 widht:320px
+}
+
+saleInfTitle{
+	margin-bottom:20px
+}
+
+.danger {
+	background-color: #dc3545 ;
+	color: #ffffff;
+	border-radius: 4px;
+}

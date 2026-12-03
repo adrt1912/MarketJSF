@@ -9,6 +9,7 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import dataAccess.HibernateDataAccess;
+import domain.Buyer;
 import domain.Sale;
 import domain.Seller;
 import domain.User;
@@ -79,13 +80,20 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
         return null;
     }
 
-    //Metodos del proyecto del año asado
-    
+     
+     public int buySale(String emailBuyer,Integer id) {
+    	 return dbManager.buySale(emailBuyer, id); 
+     }
+  
+     
+     //Metodos del proyecto del año asado
    
-    public Seller isLogged(String email, String password) {
+    public User isLogged(String email, String password) {
         User u = dbManager.browseUser(email);
         if (u instanceof Seller && u.checkLogin(password)) {
-            return (Seller) u;
+            return  u;
+        }else if (u instanceof Buyer && u.checkLogin(password)) {
+        	return u;
         }
         return null;
     }
@@ -96,16 +104,15 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
     	int res=0;
     	User newUser;
     	
-    	/*if(seller) {
+    	if(seller) {
     		newUser=new Seller(email,name,pass);
     		tipo=2;
     	}
     	else {
     		newUser=new Buyer(email,name,pass);
     		tipo=1;
-    	}*/
-    	newUser=new Seller(email,name,pass);
-    	tipo=2;
+    	}
+    	
     	boolean anadido = dbManager.addUser(newUser);
     	if(anadido) {
     		res=tipo;
@@ -114,5 +121,14 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
     	return res;
     }
 
+    
+    public void updateSaldoBuyer(Buyer sellerLoged) {
+    	dbManager.updateSaldoBuyer(sellerLoged);
+    }
+    
+    //Obtiene las compras del buyer
+	public List<Sale> getBuyedSales(String emailBuyer){
+		return dbManager.getBuyedSales(emailBuyer);
+	}
 }
 

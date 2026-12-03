@@ -7,7 +7,7 @@
 
 <h:head>
 	<title>Register</title>
-	<h:outputStylesheet library="css" name="ActionLogInStyke.css"/>
+	<h:outputStylesheet library="css" name="Main.css"/>
 </h:head>
 
 <h:body>
@@ -59,6 +59,15 @@
 		
 		<td>
 			<h:message id="msgPass" for="pass" style="color:red"></h:message>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
+			<h4><h:outputText value="tipoCuenta"></h:outputText></h4></td>
+				<td><h:selectOneMenu value="#{AccountBean.userType}">
+				<f:selectItems value="#{AccountBean.listaTipos}"/>
+				</h:selectOneMenu>
 		</td>
 	</tr>
 	

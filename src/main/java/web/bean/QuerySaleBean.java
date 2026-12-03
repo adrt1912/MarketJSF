@@ -10,6 +10,8 @@ import java.util.ResourceBundle;
 
 import businessLogic.BLFacade;
 import domain.Sale;
+import domain.Seller;
+import domain.User;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -115,6 +117,35 @@ public class QuerySaleBean implements Serializable{
 		}
 	}
 	
+	
+	
+	public void buySale(User buyer) {
+		
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+
+		if(buyer instanceof Seller) {
+			FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Un seller no puede comprar, acceda por una cuenta buyer"));
+		}else {
+			
+			int id=saleSeleccionado.getSaleNumber();
+			int result=facade.buySale(buyer.getEmail(), id);
+			if(result==1) {
+				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Comprado con exito"));
+			}else if(result==0) {
+				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("No dispone de saldo suficiente"));
+			}else {
+				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Error, no se ha podido comprar"));
+			}			
+		}	
+	}
+	
+	
+	public void verMisCompras(String email) {
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+		List<Sale> lista=facade.getBuyedSales(email);
+		productos.clear();
+		productos.addAll(lista);
+	}
 	
 	//Para obtener el nombre del estado, ya que de normal se guarrda como un numero
 	public String getStatus() {

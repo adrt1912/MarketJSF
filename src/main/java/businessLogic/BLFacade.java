@@ -1,20 +1,16 @@
 package businessLogic;
 
+import java.awt.Image;
 import java.io.File;
 import java.util.Date;
 import java.util.List;
 
+import domain.Buyer;
 import domain.Sale;
-import domain.Seller;
-import exceptions.FileNotUploadedException;
+import domain.User;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
-
-import javax.jws.WebMethod;
-import javax.jws.WebService;
-import java.awt.image.BufferedImage;
-import java.awt.Image;
 
 /**
  * Interface that specifies the business logic.
@@ -85,6 +81,14 @@ public interface BLFacade  {
 	
 	
 	/**
+	 * Compra una venta, es decir se la quita al seller y se la añade a la lista comprados del buyer
+	 * @param emailBuyer
+	 * @param id
+	 * @return
+	 */
+    public int buySale(String emailBuyer,Integer id)  ;
+    
+	/**
 	 * Crea una cuenta nueva 
 	 * @param email
 	 * @param name
@@ -100,6 +104,20 @@ public interface BLFacade  {
 	 * @param password
 	 * @return
 	 */
-	public Seller isLogged(String email, String password);
+	public User isLogged(String email, String password);
 	
+	
+	/**
+	 * Acutaliza el saldo de un buyer a 1000
+	 * @param sellerLoged
+	 */
+	public void updateSaldoBuyer(Buyer sellerLoged);
+	
+	/**
+	 * Obtiene las compras del buyer
+	 * @param emailBuyer
+	 * @return
+	 */
+	public List<Sale> getBuyedSales(String emailBuyer);
+
 }

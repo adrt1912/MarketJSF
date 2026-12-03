@@ -33,6 +33,9 @@ public class Sale implements Serializable {
 	@ManyToOne(fetch=FetchType.EAGER,cascade=CascadeType.REFRESH)
 	private Seller seller;  
 	
+	@ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.REFRESH)
+	private Buyer buyer;
+	
 	public Sale(){}
 		
 	public Sale(String title, String description, int status, float price, Date pubDate, File file, Seller seller) {
@@ -205,6 +208,22 @@ public class Sale implements Serializable {
 		this.seller = seller;
 	}
 
+	/**
+	 * Set the buyer
+	 * @param buyer
+	 */
+	public void setBuyer(Buyer buyer) {
+		this.buyer=buyer;
+	}
+	
+	/**
+	 * Get the buyer
+	 * @return
+	 */
+	public Buyer getBuyer() {
+		return buyer;
+	}
+	
 	/**
 	 * Get the file of a sale
 	 * 

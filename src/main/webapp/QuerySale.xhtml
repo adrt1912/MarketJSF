@@ -7,7 +7,7 @@
 
 <h:head>
 	<title>Query sale</title>
-	<h:outputStylesheet library="css" name="QuerySale.css"/>
+	<h:outputStylesheet library="css" name="Main.css"/>
 </h:head>
 
 <h:body>
@@ -30,6 +30,7 @@
 		<td>
 			<h:commandButton value="#{LanguageBean.mySalesText}" action="#{querySale.filtrarMisVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
 			<h:commandButton value="#{LanguageBean.otherSalesText}" action="#{querySale.filtrarOtrasVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
+			<h:commandButton value="Mis compras" action="#{querySale.verMisCompras(AccountBean.sellerLoged.email)}"></h:commandButton>
 		</td>
 	</tr>
 	

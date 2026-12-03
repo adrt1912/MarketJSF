@@ -6,11 +6,10 @@
 
 <h:head>
 	<title>Mercado</title>
-	<h:outputStylesheet library="css" name="ActionLogInStyke.css"/>
+	<h:outputStylesheet library="css" name="Main.css"/>
 </h:head>
 <h:body>
 <h:form>
-
 	<h1>
 		<h:outputText value="Hola #{AccountBean.sellerLoged.name}"/>
 	</h1>
@@ -32,6 +31,10 @@
 	</p>
 	<p>
 			<h:commandButton value="#{LanguageBean.logOutText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
+	</p>
+	
+	<p>
+		<h:commandButton value="Sumar saldo" action="#{AccountBean.sumSaldo}" ></h:commandButton>
 	</p>
 </h:form>
 </h:body>

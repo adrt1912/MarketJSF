@@ -11,8 +11,9 @@ import java.util.ResourceBundle;
 import org.primefaces.event.SelectEvent;
 
 import businessLogic.BLFacade;
+import domain.Sale;
 import exceptions.SaleAlreadyExistException;
-import jakarta.enterprise.context.SessionScoped;
+import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.AjaxBehaviorEvent;
@@ -20,7 +21,7 @@ import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
 
 @Named("CreateSale")
-@SessionScoped
+@RequestScoped
 public class CreateSaleBean implements Serializable{
 
 	//Por el serializable
@@ -135,9 +136,10 @@ public class CreateSaleBean implements Serializable{
 					new File("src/main/resources/images").mkdirs(); 
 					BLFacade facade = BLFacadeBean.getBusinessLogic();
 					
-					facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, email, archivoDeCrear);
-					FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
-				
+					Sale u=facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, email, archivoDeCrear);
+					if(u!=null)FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
+					else FacesContext.getCurrentInstance().addMessage(null,new FacesMessage("Error cuenta es buyer"));
+
 					//Se reinician los valores
 					setArchivo(null);
 					archivoDeCrear=null;
