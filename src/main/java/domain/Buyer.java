@@ -47,8 +47,6 @@ public class Buyer extends User implements Serializable {
 		productosComprados.add(s);
 	}
 	
-	
-	
 	/**
 	 * This method adds a propose sale to a seller
 	 * 

@@ -107,7 +107,7 @@ public class QuerySaleBean implements Serializable{
 				}
 			}
 			//Si no puede llegara aqui y dara el mensaje de error
-			FacesContext.getCurrentInstance().addMessage("form:errorDelete", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGui.ErrorNoDelete")));				
+			FacesContext.getCurrentInstance().addMessage("form:errorDelete", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGui.ErrorNoDeleteAccount")));				
 			return "";
 			
 		}catch(Exception e) {
@@ -118,23 +118,24 @@ public class QuerySaleBean implements Serializable{
 	}
 	
 	
-	
+	//Vende un producto, comprueba antes si es un buyer, y si es asi lo pasa a la fachada
 	public void buySale(User buyer) {
 		
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
 
 		if(buyer instanceof Seller) {
-			FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Un seller no puede comprar, acceda por una cuenta buyer"));
+			FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.ErrorNoBuyerAccount")));
 		}else {
 			
 			int id=saleSeleccionado.getSaleNumber();
 			int result=facade.buySale(buyer.getEmail(), id);
 			if(result==1) {
-				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Comprado con exito"));
+				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.buySale")));
+				productos.remove(saleSeleccionado);
 			}else if(result==0) {
-				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("No dispone de saldo suficiente"));
+				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.ErrorNoMoney")));
 			}else {
-				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Error, no se ha podido comprar"));
+				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Error"));
 			}			
 		}	
 	}

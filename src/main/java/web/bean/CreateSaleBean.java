@@ -138,7 +138,7 @@ public class CreateSaleBean implements Serializable{
 					
 					Sale u=facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, email, archivoDeCrear);
 					if(u!=null)FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
-					else FacesContext.getCurrentInstance().addMessage(null,new FacesMessage("Error cuenta es buyer"));
+					else FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ErrorBuyerAccount")));
 
 					//Se reinician los valores
 					setArchivo(null);

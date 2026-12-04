@@ -79,15 +79,11 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
         }
         return null;
     }
-
-     
+   
      public int buySale(String emailBuyer,Integer id) {
     	 return dbManager.buySale(emailBuyer, id); 
      }
-  
      
-     //Metodos del proyecto del año asado
-   
     public User isLogged(String email, String password) {
         User u = dbManager.browseUser(email);
         if (u instanceof Seller && u.checkLogin(password)) {
@@ -117,13 +113,12 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
     	if(anadido) {
     		res=tipo;
     	}
-    	
     	return res;
     }
 
     
     public void updateSaldoBuyer(Buyer sellerLoged) {
-    	dbManager.updateSaldoBuyer(sellerLoged);
+    	dbManager.updateSaldoBuyer(sellerLoged,1000,0);
     }
     
     //Obtiene las compras del buyer

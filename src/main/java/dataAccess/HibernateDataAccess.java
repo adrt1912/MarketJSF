@@ -295,8 +295,7 @@ public class HibernateDataAccess {
 
 				salecomprar.setBuyer(buyercomprador);
 				buyercomprador.addProducto(salecomprar);
-				buyercomprador.setSaldo(buyercomprador.getSaldo()-salecomprar.getPrice());
-				
+				updateSaldoBuyer(buyercomprador,0,salecomprar.getPrice());
 				
 				em.getTransaction().commit();
 				return 1;
@@ -395,18 +394,19 @@ public class HibernateDataAccess {
 	}
 	
 	/**
-	 * Actualiza el saldo del Buyer a 1000
+	 * Actualiza el saldo del Buyer sumando y restando los parametros
 	 * @param sellerLoged
 	 */
 	
-	public void updateSaldoBuyer(Buyer buyer) {
+	public void updateSaldoBuyer(Buyer buyer, float saldoSum,float saldoRest) {
 		EntityManager em=JPAUtil.getEntityManager();
 		
 		try {
 			em.getTransaction().begin();
 			Buyer buyerBd=em.find(Buyer.class,buyer.getEmail());
-			buyer.setSaldo(1000);
-			buyerBd.setSaldo(1000);
+			float saldo=buyer.getSaldo();
+			buyer.setSaldo(saldo+saldoSum-saldoRest);
+			buyerBd.setSaldo(saldo+saldoSum-saldoRest);
 			em.getTransaction().commit();
 		}catch(Exception e) {
 			e.printStackTrace();

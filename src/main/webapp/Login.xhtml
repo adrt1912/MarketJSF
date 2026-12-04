@@ -11,20 +11,20 @@
 </h:head>
 
 <h:body>
-
 <h:form>
 <table>
 	<tr>
-		<h2><h:outputText value="#{LanguageBean.logInText}"></h:outputText></h2>
-	
+		<td>
+			<h2><h:outputText value="#{LanguageBean.logInText}"></h:outputText></h2>
+		</td>
 	</tr>
+	
 	<tr>
 		<td>
-			
 			<h3><h:outputText value="Email"></h:outputText></h3>
 		</td>
 		<td>
-			<h:inputText value="#{AccountBean.email}"  required="true" id="email"
+			<h:inputText value="#{AccountBean.email}" required="true" id="email"
 			
 				requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputText>
 		</td>
@@ -47,8 +47,8 @@
 	</tr>
 	<tr>
 		<td>
-		<h:commandButton value="#{LanguageBean.logInText}" action="#{AccountBean.login}"></h:commandButton>
-		<h:commandButton value="#{LanguageBean.cancelText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
+		<h:commandButton styleClass="button" value="#{LanguageBean.logInText}" action="#{AccountBean.login}"></h:commandButton>
+		<h:commandButton styleClass="button" value="#{LanguageBean.cancelText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
 		</td>
 	</tr>
 	<tr>
