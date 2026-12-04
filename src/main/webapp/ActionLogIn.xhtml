@@ -6,33 +6,61 @@
 
 <h:head>
 	<title>Mercado</title>
-	<h:outputStylesheet library="css" name="ActionLogInStyke.css"/>
+	<h:outputStylesheet library="css" name="Main.css"/>
 </h:head>
 <h:body>
-<h:form>
+<h:form id="form">
+<table>
+	<tr>
+		<td>
+			<h1><h:outputText value="Hola #{AccountBean.sellerLoged.name}"/></h1>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
+			<h2><h:outputText value="#{LanguageBean.opcion}"/></h2>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
+			<h:commandButton styleClass="button" value="#{LanguageBean.createSaleText}" action="okCreate" />
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
+			<h:commandButton styleClass="button" value="#{LanguageBean.querySaleText}" action="okQuery" />
+		</td>
+	</tr>
 
-	<h1>
-		<h:outputText value="Hola #{AccountBean.sellerLoged.name}"/>
-	</h1>
+	<tr>
+		<td>
+			<h:commandButton styleClass="button" value="Español" action="#{LanguageBean.idiomaEspanol}" immediate="true" ></h:commandButton>
+			<h:commandButton styleClass="button" value="Ingles" action="#{LanguageBean.idiomaIngles}" immediate="true" ></h:commandButton>
+			<h:commandButton styleClass="button" value="Euskera" action="#{LanguageBean.idiomaEuskera}" immediate="true" ></h:commandButton>
+		</td>
+	</tr>
+
+	<tr>
+		<td>
+			<h:commandButton styleClass="button" value="#{LanguageBean.logOutText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
+		</td>
+	</tr>
 	
-	<h2>
-		<h:outputText value="#{LanguageBean.opcion}"/>
-	</h2>
+	<tr>
+		<td>
+			<h:commandButton styleClass="button" value="#{LanguageBean.sumSaldoText}" action="#{AccountBean.sumSaldo}" ></h:commandButton>
+		</td>
+	</tr>
+	<tr>
+		<td>
+		<h:messages id="mensajes" globalOnly="true" style="color:red" />
+		</td>
+	</tr>
 	
-	<p>
-		<h:commandButton value="#{LanguageBean.createSaleText}" action="okCreate" />
-	</p>
-	<p>
-		<h:commandButton value="#{LanguageBean.querySaleText}" action="okQuery" />
-	</p>
-	<p>
-		<h:commandButton value="Español" action="#{LanguageBean.idiomaEspanol}" immediate="true" styleClass="languageButton"></h:commandButton>
-		<h:commandButton value="Ingles" action="#{LanguageBean.idiomaIngles}" immediate="true" styleClass="languageButton"></h:commandButton>
-		<h:commandButton value="Euskera" action="#{LanguageBean.idiomaEuskera}" immediate="true" styleClass="languageButton"></h:commandButton>
-	</p>
-	<p>
-			<h:commandButton value="#{LanguageBean.logOutText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
-	</p>
+	</table>
 </h:form>
 </h:body>
 </f:view>

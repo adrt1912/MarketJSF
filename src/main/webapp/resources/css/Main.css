@@ -1,0 +1,40 @@
+body{
+	
+	background-color: #f0f4f8;
+	display: flex;
+	justify-content: center;
+	align-items: center
+}
+form{
+	text-align:center;
+	background-color:#ffffff
+}
+
+.languageButton{
+	
+	padding:10px 20px;
+	font-size: 15px;
+    margin: 0 6px;
+	
+}
+#campoBusqueda{
+	 widht:320px
+}
+
+saleInfTitle{
+	margin-bottom:20px
+}
+
+.danger {
+	background-color: #dc3545 !important;
+	color: #ffffff !important;
+	border-radius: 10px !important;
+	border: 1px solid #94a3b8 !important; 
+}
+
+.button{
+	border-radius:10px !important;
+	background-color:#e2e8f0 !important;
+	margin: 0 4px !important;
+	border: 1px solid #94a3b8 !important; 
+}

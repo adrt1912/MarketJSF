@@ -11,7 +11,8 @@
 		<!-- Clases de entidad -->
 		<class>domain.Sale</class>
 		<class>domain.User</class>
-		<class>domain.Seller</class>				
+		<class>domain.Seller</class>	
+		<class>domain.Buyer</class>			
 	
 		<properties>
 			<property name="jakarta.persistence.jdbc.driver"

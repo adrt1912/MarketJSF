@@ -7,7 +7,7 @@
 
 <h:head>
 	<title>Create Sale</title>
-	<h:outputStylesheet library="css" name="CreateSale.css"/>
+	<h:outputStylesheet library="css" name="Main.css"/>
 </h:head>
 
 <h:body>
@@ -97,8 +97,8 @@
 		
 		<tr>
 			<td>
-			<h:commandButton value="#{LanguageBean.createProductText}" action="#{CreateSale.createSale(AccountBean.sellerLoged.email)}" ></h:commandButton>
-			<h:commandButton value="#{LanguageBean.cancelText}" action="#{CreateSale.goBack}" immediate="true"></h:commandButton>
+			<h:commandButton styleClass="button" value="#{LanguageBean.createProductText}" action="#{CreateSale.createSale(AccountBean.sellerLoged.email)}" ></h:commandButton>
+			<h:commandButton styleClass="button" value="#{LanguageBean.cancelText}" action="#{CreateSale.goBack}" immediate="true"></h:commandButton>
 			</td>
 		</tr>
 		<tr>

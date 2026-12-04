@@ -1,8 +1,12 @@
 package web.bean;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ResourceBundle;
 
 import businessLogic.BLFacade;
+import domain.Buyer;
 import domain.Seller;
 import domain.User;
 import jakarta.enterprise.context.SessionScoped;
@@ -25,6 +29,15 @@ public class AccountBean implements Serializable{
 	private User sellerLoged;
 	private String name;
 
+	private List<String> listaTipos=new ArrayList<>();;
+	private String userType;
+
+	public AccountBean() {
+		listaTipos.add("Buyer");
+		listaTipos.add("Seller");
+		setUserType(listaTipos.get(0));
+	}
+	
 	//Getters y setters de los atributos
 	public String getEmail() {
 		return email;
@@ -50,12 +63,27 @@ public class AccountBean implements Serializable{
 	public void setName(String name) {
 		this.name = name;
 	}
+	public String getUserType() {
+		return userType;
+	}
+	public void setUserType(String userType) {
+		this.userType=userType;
+	}
 	
+	public List<String> getListaTipos(){
+		return listaTipos;
+	}
+	
+	public void setListaTipos(List<String> listaTipos) {
+		this.listaTipos = listaTipos;
+	}
+		
 	//Para no repetir codigo por cada vez
 	private void limpiarCampos() {
 		setEmail(null);
 		setPass(null);
 		setName(null);
+		setUserType(null);
 	}
 	
 	//Hace login, mira si esta bien el email y la contraseña y si es asi lo guarda y cambia de pantalla
@@ -63,7 +91,7 @@ public class AccountBean implements Serializable{
 		//Mira si la cuenta existe, si es asi lo guarda 
 		BLFacade facade = BLFacadeBean.getBusinessLogic();
 		//Lo busca en la bd
-		Seller logedSeller=facade.isLogged(email, pass);
+		User logedSeller=facade.isLogged(email, pass);
 		
 		//Si lo encuentra lo guarda en la variable y limpia el resto
 		if(logedSeller!=null) {
@@ -73,9 +101,8 @@ public class AccountBean implements Serializable{
 			return "loginOk";
 		}else {
 			//Si no limpia el resto y muestra un error
-			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("No se ha podido acceder a la cuenta"));
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.ErrorLogin")));
 			limpiarCampos();
-
 			return "logedFail";
 		}
 	}
@@ -94,25 +121,49 @@ public class AccountBean implements Serializable{
 		
 		//Comprobacion de errores en email
 		if(email.equals("")||email==null||!email.contains("@")) {
-			FacesContext.getCurrentInstance().addMessage("form:email", new FacesMessage("El email ha de tener un @"));
+			FacesContext.getCurrentInstance().addMessage("form:email", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.ErroremailRegister")));
 			return"";
 		}
 		
-		int r=facade.createAccount(email, name, pass, true);
 		//Si se crea bien devuelve 1 (o 2 si es buyer en duda si hacer) guarda los datos en la varaible y limpia el resto
+		int r=0;
+		User s=null;
+		if(userType==null){
+			//Algo hay mal sobre el tipo de cuenta, no se ha seleccionado
+			FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Access.ErrorAccountTipe")));
+			return "";
+		}else if(userType.equals("Buyer")) {
+			r=facade.createAccount(email, name, pass, false);
+			s=new Buyer(email,name,pass);
+		}else if(userType.equals("Seller")) {
+			r=facade.createAccount(email, name, pass, true);
+			s=new Seller(email,name,pass);
+		}else {
+			//Algo hay mal sobre el tipo de cuenta, no se ha seleccionado
+			FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Access.ErrorAccountTipe")));
+			return "";
+		}
 		if(r!=0) {
-			User s=new User(email);
 			s.setEmail(email);
 			s.setPassword(pass);
 			s.setName(name);
 			setSellerLoged(s);
 			limpiarCampos();
-
-			return "OkNewAccount";
+			return "OkNewAccount";			
 		}else {
 			//Si no lo crea da un error
-			FacesContext.getCurrentInstance().addMessage(null,new FacesMessage("No se ha podido"));
+			FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.ErrorNewAccount")));
 			return "";
+		}
+	}
+	
+	public void sumSaldo() {
+		if(sellerLoged instanceof Buyer) {
+			BLFacade facade=BLFacadeBean.getBusinessLogic();
+			facade.updateSaldoBuyer((Buyer) sellerLoged);
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.buyerSumSaldo")));
+		}else {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.ErrSumSaldo")));
 		}
 	}
 }

@@ -34,6 +34,7 @@ public class LanguageBean implements Serializable {
 	}
 	
 	//Este bean es solo para textos y traducciones, asi los separo de la logica de calculo
+	//Muchos de estos son creados por nosotros en los archivos de idiomas
 	
 	public String getTituloText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.Title");
@@ -142,4 +143,19 @@ public class LanguageBean implements Serializable {
 		return ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.Delete");
 	}
 	
+	public String getcomprarText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.buy");
+	}
+	
+	public String getSumSaldoText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.plusSaldo");
+	}
+	
+	public String getmyBuysText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("QuerySaleGui.MyBuysText");
+	}
+	
+	public String getTipoCuentaText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.tipoCuenta");
+	}
 }

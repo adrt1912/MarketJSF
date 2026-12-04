@@ -7,7 +7,7 @@
 
 <h:head>
 	<title>Query sale</title>
-	<h:outputStylesheet library="css" name="QuerySale.css"/>
+	<h:outputStylesheet library="css" name="Main.css"/>
 </h:head>
 
 <h:body>
@@ -15,54 +15,56 @@
 <h:form>
 <table>
 	<tr>
-		<h2>
-			<h:outputText value="#{LanguageBean.tituloTotalText}"></h:outputText>
-		</h2>
-	</tr>
-	<tr>
 		<td>
-			<h:inputText id="campobusqueda" value="#{querySale.paramBusqueda}"></h:inputText>	
-			<h:commandButton value="#{LanguageBean.buttonBuscarText}" action="#{querySale.mostrarFiltrado}"></h:commandButton>
+			<h2><h:outputText value="#{LanguageBean.tituloTotalText}"></h:outputText></h2>
 		</td>
 	</tr>
 	
 	<tr>
 		<td>
-			<h:commandButton value="#{LanguageBean.mySalesText}" action="#{querySale.filtrarMisVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
-			<h:commandButton value="#{LanguageBean.otherSalesText}" action="#{querySale.filtrarOtrasVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
+			<h:inputText id="campobusqueda" value="#{querySale.paramBusqueda}"></h:inputText>	
+			<h:commandButton styleClass="button" value="#{LanguageBean.buttonBuscarText}" action="#{querySale.mostrarFiltrado}"></h:commandButton>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
+			<h:commandButton styleClass="button" value="#{LanguageBean.mySalesText}" action="#{querySale.filtrarMisVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
+			<h:commandButton styleClass="button" value="#{LanguageBean.otherSalesText}" action="#{querySale.filtrarOtrasVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
+			<h:commandButton styleClass="button" value="#{LanguageBean.myBuysText}" action="#{querySale.verMisCompras(AccountBean.sellerLoged.email)}"></h:commandButton>
 		</td>
 	</tr>
 	
 	<tr>
 	   <td>
-	   
 			<p:dataTable id="tablaProductos" value="#{querySale.productos}" var="item" selectionMode="single" rowKey="#{item.saleNumber}" border="1">
-				<p:ajax event="rowSelect"></p:ajax>
-			<f:facet name="header" >#{LanguageBean.infoQuery} </f:facet>
+					<p:ajax event="rowSelect"></p:ajax>
+				<f:facet name="header" >#{LanguageBean.infoQuery} </f:facet>
 		
-			<p:column headerText="#{LanguageBean.tituloText}">
-				<h:outputText value="#{item.title}"/>
-			</p:column>
-		
-			<p:column headerText="#{LanguageBean.precioText}">
-				<h:outputText value="#{item.price}"/>			
-			</p:column>
+				<p:column headerText="#{LanguageBean.tituloText}">
+					<h:outputText value="#{item.title}"/>
+				</p:column>
 			
-			<p:column headerText="#{LanguageBean.fechaText}" pattern="dd-MM-yyyy">
-				<h:outputText value="#{item.publicationDate}">
-					<f:convertDateTime pattern="dd-MM-yyyy"></f:convertDateTime>
-				</h:outputText>
-			</p:column>
+				<p:column headerText="#{LanguageBean.precioText}">
+					<h:outputText value="#{item.price}"/>			
+				</p:column>
+				
+				<p:column headerText="#{LanguageBean.fechaText}" pattern="dd-MM-yyyy">
+					<h:outputText value="#{item.publicationDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy"></f:convertDateTime>
+					</h:outputText>
+				</p:column>
 			
-		<p:column>
-			<h:commandButton value="#{LanguageBean.verMas}" action="changeViewP">
-				<f:setPropertyActionListener target="#{querySale.saleSeleccionado}" value="#{item}" />
-			</h:commandButton>
+				<p:column>
+					<h:commandButton value="#{LanguageBean.verMas}" action="changeViewP">
+						<f:setPropertyActionListener target="#{querySale.saleSeleccionado}" value="#{item}" />
+					</h:commandButton>
+				</p:column>
 			
-		</p:column>
-		</p:dataTable>
-	</td>
+			</p:dataTable>
+		</td>
 	</tr>
+	
 	<tr>
 		<td><h:commandButton value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton></td>
 	</tr>
