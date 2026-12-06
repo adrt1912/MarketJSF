@@ -28,6 +28,7 @@ public class AccountBean implements Serializable{
 	private String pass;
 	private User sellerLoged;
 	private String name;
+	private float saldoSumar;
 
 	private List<String> listaTipos=new ArrayList<>();;
 	private String userType;
@@ -113,6 +114,25 @@ public class AccountBean implements Serializable{
 		setSellerLoged(null);
 		return "cancel";
 	}
+		
+	public boolean isBuyer() {
+		return sellerLoged instanceof Buyer;
+	}
+	
+	public Float getSaldoSumar() {
+		return saldoSumar;
+	}
+
+	public void setSaldoSumar(Float saldoSumar) {
+		this.saldoSumar = saldoSumar;
+	}
+
+	public float getSaldo() {
+		if (sellerLoged instanceof Buyer) {
+			return ((Buyer) sellerLoged).getSaldo();
+		}
+		return 0;
+	}
 	
 	//Para registrarse
 	public String register() {
@@ -160,7 +180,8 @@ public class AccountBean implements Serializable{
 	public void sumSaldo() {
 		if(sellerLoged instanceof Buyer) {
 			BLFacade facade=BLFacadeBean.getBusinessLogic();
-			facade.updateSaldoBuyer((Buyer) sellerLoged);
+			facade.updateSaldoBuyer((Buyer) sellerLoged, saldoSumar);
+			saldoSumar=0;
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.buyerSumSaldo")));
 		}else {
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.ErrSumSaldo")));

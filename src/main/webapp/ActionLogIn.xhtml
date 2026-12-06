@@ -19,6 +19,12 @@
 	
 	<tr>
 		<td>
+			<h:outputText value="Saldo: #{AccountBean.saldo}" rendered="#{AccountBean.buyer}"/>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
 			<h2><h:outputText value="#{LanguageBean.opcion}"/></h2>
 		</td>
 	</tr>
@@ -51,16 +57,30 @@
 	
 	<tr>
 		<td>
-			<h:commandButton styleClass="button" value="#{LanguageBean.sumSaldoText}" action="#{AccountBean.sumSaldo}" ></h:commandButton>
-		</td>
-	</tr>
-	<tr>
-		<td>
 		<h:messages id="mensajes" globalOnly="true" style="color:red" />
 		</td>
 	</tr>
 	
 	</table>
+</h:form>
+
+<h:form id="formSaldo" rendered="#{AccountBean.buyer}">
+<table>
+	<tr>
+		<td>
+			<h:inputText id="campoSaldo" value="#{AccountBean.saldoSumar}" required="true"
+							validatorMessage="El saldo ha de ser mayor a 0"
+							converterMessage="Ha de ser un numero"
+							requiredMessage="#{LanguageBean.errorCampoVacio}">
+				<f:validateDoubleRange minimum="0.1"></f:validateDoubleRange>
+			</h:inputText>
+			<h:commandButton styleClass="button" value="#{LanguageBean.sumSaldoText}" action="#{AccountBean.sumSaldo}"></h:commandButton>
+		</td>
+		<td>
+			<h:message for="campoSaldo" style="color:red" />
+		</td>
+	</tr>
+</table>
 </h:form>
 </h:body>
 </f:view>

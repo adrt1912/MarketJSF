@@ -117,8 +117,8 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
     }
 
     
-    public void updateSaldoBuyer(Buyer sellerLoged) {
-    	dbManager.updateSaldoBuyer(sellerLoged,1000,0);
+    public void updateSaldoBuyer(Buyer sellerLoged, float saldo) {
+    	dbManager.updateSaldoBuyer(sellerLoged,saldo,0);
     }
     
     //Obtiene las compras del buyer

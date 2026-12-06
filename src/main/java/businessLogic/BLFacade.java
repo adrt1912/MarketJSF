@@ -111,7 +111,7 @@ public interface BLFacade  {
 	 * Acutaliza el saldo de un buyer a 1000
 	 * @param sellerLoged
 	 */
-	public void updateSaldoBuyer(Buyer sellerLoged);
+	public void updateSaldoBuyer(Buyer sellerLoged, float saldo);
 	
 	/**
 	 * Obtiene las compras del buyer
