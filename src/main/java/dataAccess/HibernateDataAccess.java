@@ -238,6 +238,7 @@ public class HibernateDataAccess {
 				// Se busca tanto el seller como la sale a borrar
 				Seller seller = em.find(Seller.class, emailUser);
 				Sale saleABorrar = em.find(Sale.class, id);
+				Buyer buyerDueño=em.find(Buyer.class, emailUser);
 
 				// Se comprueba que los parametros son correctos y que la sale es del seller que
 				// lo borra
@@ -248,9 +249,16 @@ public class HibernateDataAccess {
 					em.remove(saleABorrar);
 					em.getTransaction().commit();
 					return true;
+					//Igual es una compra, tambien se pueden borrar
+				}else if(buyerDueño!=null && saleABorrar!=null && emailUser.equals(saleABorrar.getBuyer().getEmail())) {
+					buyerDueño.removeSale(saleABorrar);
+					em.remove(saleABorrar);
+					em.getTransaction().commit();
+					return true;
 				}
 
 			}
+			
 			// Si llega aqui es que no se ha podido borrar el sale
 			em.getTransaction().rollback();
 			return false;

@@ -3,20 +3,18 @@ body{
 	background-color: #f0f4f8;
 	display: flex;
 	justify-content: center;
-	align-items: center
+	align-items: center;
 }
 form{
 	text-align:center;
 	background-color:#ffffff
 }
 
-.languageButton{
-	
-	padding:10px 20px;
-	font-size: 15px;
-    margin: 0 6px;
-	
+.form-menu {
+    width: 380px;
+    box-sizing: border-box;
 }
+
 #campoBusqueda{
 	 widht:320px
 }
@@ -37,4 +35,10 @@ saleInfTitle{
 	background-color:#e2e8f0 !important;
 	margin: 0 4px !important;
 	border: 1px solid #94a3b8 !important; 
+}
+
+.aviso-rol {
+	color: #c0392b;
+    font-weight: bold;
+    margin-right: 15px;
 }

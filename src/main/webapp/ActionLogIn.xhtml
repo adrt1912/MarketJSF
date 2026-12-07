@@ -9,7 +9,8 @@
 	<h:outputStylesheet library="css" name="Main.css"/>
 </h:head>
 <h:body>
-<h:form id="form">
+<div>
+<h:form id="form" styleClass="form-menu">
 <table>
 	<tr>
 		<td>
@@ -37,7 +38,7 @@
 	
 	<tr>
 		<td>
-			<h:commandButton styleClass="button" value="#{LanguageBean.querySaleText}" action="okQuery" />
+			<h:commandButton styleClass="button" value="#{LanguageBean.querySaleText}" action="#{querySale.recharge}" />
 		</td>
 	</tr>
 
@@ -64,24 +65,29 @@
 	</table>
 </h:form>
 
-<h:form id="formSaldo" rendered="#{AccountBean.buyer}">
+<h:form id="formSaldo" rendered="#{AccountBean.buyer}" styleClass="form-menu">
 <table>
 	<tr>
 		<td>
 			<h:inputText id="campoSaldo" value="#{AccountBean.saldoSumar}" required="true"
-							validatorMessage="El saldo ha de ser mayor a 0"
-							converterMessage="Ha de ser un numero"
-							requiredMessage="#{LanguageBean.errorCampoVacio}">
+					validatorMessage="#{LanguageBean.errSaldoGreaterThan0}"
+					converterMessage="#{LanguageBean.errorDataSumSaldo}"
+					requiredMessage="#{LanguageBean.errorCampoVacio}">
 				<f:validateDoubleRange minimum="0.1"></f:validateDoubleRange>
 			</h:inputText>
 			<h:commandButton styleClass="button" value="#{LanguageBean.sumSaldoText}" action="#{AccountBean.sumSaldo}"></h:commandButton>
 		</td>
+	</tr>
+	
+	<tr>
 		<td>
 			<h:message for="campoSaldo" style="color:red" />
 		</td>
 	</tr>
+	
 </table>
 </h:form>
+</div>
 </h:body>
 </f:view>
 </html>

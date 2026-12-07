@@ -85,4 +85,8 @@ public class Buyer extends User implements Serializable {
 		this.saldo = saldo;
 	}
 
+	public void removeSale(Sale s) {
+		productosComprados.remove(s);
+	}
+	
 }

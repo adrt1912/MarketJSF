@@ -31,10 +31,19 @@ public class QuerySaleBean implements Serializable{
 	//La lista de productos que se muestran
 	private List<Sale> productos=new ArrayList<Sale>();
 	
+	private User user;
+	
 	//Al cargar se cogen todos los productos
 	public QuerySaleBean() {
 		BLFacade facade = BLFacadeBean.getBusinessLogic();
 		setProductos(facade.getSales(""));
+	}
+	
+	//Para que se vuelvan a poner todos los productos en venta al entrar, y no este afectado por la anterior sesion
+	public String recharge() {
+		BLFacade facade = BLFacadeBean.getBusinessLogic();
+		setProductos(facade.getSales(""));
+		return "okQuery";
 	}
 
 	//Getters y setters
@@ -117,7 +126,6 @@ public class QuerySaleBean implements Serializable{
 		}
 	}
 	
-	
 	//Vende un producto, comprueba antes si es un buyer, y si es asi lo pasa a la fachada
 	public void buySale(User buyer) {
 		
@@ -139,8 +147,8 @@ public class QuerySaleBean implements Serializable{
 			}			
 		}	
 	}
-	
-	
+		
+	//Muestra las que es dueño el buyer
 	public void verMisCompras(String email) {
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
 		List<Sale> lista=facade.getBuyedSales(email);
@@ -151,6 +159,11 @@ public class QuerySaleBean implements Serializable{
 	//Para obtener el nombre del estado, ya que de normal se guarrda como un numero
 	public String getStatus() {
 		return getStatusStr(saleSeleccionado.getStatus());
+	}
+	
+	//Devuelve si es comprable, si lo vende un seller
+	public boolean isBuyable() {
+		return saleSeleccionado.getSeller() !=null;
 	}
 	
 	public static ArrayList<String> getStatusArr() {

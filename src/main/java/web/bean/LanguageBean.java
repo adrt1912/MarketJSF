@@ -158,4 +158,17 @@ public class LanguageBean implements Serializable {
 	public String getTipoCuentaText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("Acces.tipoCuenta");
 	}
+	
+	public String getErrorDataSumSaldo() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.ErrDataSumSaldo");
+	}
+	
+	public String getErrSaldoGreaterThan0() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.ErrSaldoGreaterThan0");
+	}
+	
+	public String getErrorBuyerAccountText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ErrorBuyerAccount");
+	}
+	
 }

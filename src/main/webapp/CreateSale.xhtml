@@ -97,7 +97,8 @@
 		
 		<tr>
 			<td>
-			<h:commandButton styleClass="button" value="#{LanguageBean.createProductText}" action="#{CreateSale.createSale(AccountBean.sellerLoged.email)}" ></h:commandButton>
+			<h:commandButton styleClass="button" rendered="#{!AccountBean.buyerAccount}" value="#{LanguageBean.createProductText}" action="#{CreateSale.createSale(AccountBean.sellerLoged.email)}" ></h:commandButton>
+			<h:outputText styleClass="aviso-rol" rendered="#{AccountBean.buyerAccount}" value="#{LanguageBean.errorBuyerAccountText}"></h:outputText>
 			<h:commandButton styleClass="button" value="#{LanguageBean.cancelText}" action="#{CreateSale.goBack}" immediate="true"></h:commandButton>
 			</td>
 		</tr>

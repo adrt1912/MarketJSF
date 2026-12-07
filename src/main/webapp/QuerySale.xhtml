@@ -29,9 +29,9 @@
 	
 	<tr>
 		<td>
-			<h:commandButton styleClass="button" value="#{LanguageBean.mySalesText}" action="#{querySale.filtrarMisVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
+			<h:commandButton styleClass="button" rendered="#{!AccountBean.buyerAccount}" value="#{LanguageBean.mySalesText}" action="#{querySale.filtrarMisVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
 			<h:commandButton styleClass="button" value="#{LanguageBean.otherSalesText}" action="#{querySale.filtrarOtrasVentas(AccountBean.sellerLoged.email)}"></h:commandButton>
-			<h:commandButton styleClass="button" value="#{LanguageBean.myBuysText}" action="#{querySale.verMisCompras(AccountBean.sellerLoged.email)}"></h:commandButton>
+			<h:commandButton styleClass="button" rendered="#{AccountBean.buyerAccount}" value="#{LanguageBean.myBuysText}" action="#{querySale.verMisCompras(AccountBean.sellerLoged.email)}"></h:commandButton>
 		</td>
 	</tr>
 	
@@ -66,11 +66,18 @@
 	</tr>
 	
 	<tr>
-		<td><h:commandButton value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton></td>
+		<td>
+			<h:commandButton value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton>
+		</td>
+	</tr>
+	
+	<tr>
+		<td>
+			<h:messages id="mensajes" style="color:blue" />
+		</td>
 	</tr>
 	</table>
 </h:form>
-<h:messages id="mensajes" style="color:blue" />
 </h:body>
 </f:view>
 </html>

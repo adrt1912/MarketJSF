@@ -187,4 +187,10 @@ public class AccountBean implements Serializable{
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.ErrSumSaldo")));
 		}
 	}
+	
+	//Devuelve si es una cuenta buyer
+	public boolean isBuyerAccount() {
+		return sellerLoged instanceof Buyer;
+	}
+	
 }
