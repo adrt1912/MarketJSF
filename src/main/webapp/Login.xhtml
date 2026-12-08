@@ -11,7 +11,7 @@
 </h:head>
 
 <h:body>
-<h:form>
+<h:form id="form">
 <table>
 	<tr>
 		<td>
@@ -29,7 +29,7 @@
 				requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputText>
 		</td>
 		<td>
-			<h:message id="msgEmail" for="email" style="color:red"></h:message>
+			<h:message id="msgEmail" for="email" styleClass="mensaje-error"></h:message>
 		</td>
 	</tr>
 	
@@ -42,7 +42,7 @@
 					requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputSecret>
 		</td>
 		<td>
-			<h:message id="msgPass" for="pass" style="color:red"></h:message>
+			<h:message id="msgPass" for="pass" styleClass="mensaje-error"></h:message>
 		</td>
 	</tr>
 	<tr>
@@ -53,7 +53,7 @@
 	</tr>
 	<tr>
 		<td>
-		<h:messages id="mensajes" globalOnly="true" style="color:red" />
+		<h:messages id="mensajes" globalOnly="true" styleClass="mensaje-error"/>
 		</td>
 	</tr>
 	</table>

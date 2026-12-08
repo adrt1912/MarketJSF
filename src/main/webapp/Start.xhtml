@@ -12,7 +12,7 @@
 
 <h:body>
 
-<h:form>
+<h:form id="form">
 <table>
 	<tr>
 		<td>
@@ -40,7 +40,7 @@
 		<td>	
 			<p>
 				<h:commandButton  styleClass="button" value="Español" action="#{LanguageBean.idiomaEspanol}" immediate="true"></h:commandButton>
-				<h:commandButton  styleClass="button" value="Ingles" action="#{LanguageBean.idiomaIngles}" immediate="true"></h:commandButton>
+				<h:commandButton  styleClass="button" value="Inglés" action="#{LanguageBean.idiomaIngles}" immediate="true"></h:commandButton>
 				<h:commandButton  styleClass="button" value="Euskera" action="#{LanguageBean.idiomaEuskera}" immediate="true"></h:commandButton>
 			</p>
 		</td>
@@ -48,7 +48,7 @@
 
 	</table>
 </h:form>
-<h:messages id="mensajes" style="color:red" />
+<h:messages id="mensajes" globalOnly="true" styleClass="mensaje-error" />
 </h:body>
 </f:view>
 </html>

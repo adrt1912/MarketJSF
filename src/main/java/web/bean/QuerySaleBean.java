@@ -30,9 +30,7 @@ public class QuerySaleBean implements Serializable{
 	private Sale saleSeleccionado;
 	//La lista de productos que se muestran
 	private List<Sale> productos=new ArrayList<Sale>();
-	
-	private User user;
-	
+		
 	//Al cargar se cogen todos los productos
 	public QuerySaleBean() {
 		BLFacade facade = BLFacadeBean.getBusinessLogic();
@@ -74,6 +72,10 @@ public class QuerySaleBean implements Serializable{
 		return new SimpleDateFormat("dd-MM-yyyy").format(saleSeleccionado.getPublicationDate());
 	}
 	
+	public String getImage() {
+		return saleSeleccionado.getFile();
+	}
+	
 	//Obtiene los objetos filtrados por el parametro de busqueda
 	public void mostrarFiltrado() {
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
@@ -97,7 +99,15 @@ public class QuerySaleBean implements Serializable{
 		productos.clear();
 		productos.addAll(listaTotal);
 	}
-
+	
+	//Muestra las que es dueño el buyer
+	public void verMisCompras(String email) {
+		BLFacade facade=BLFacadeBean.getBusinessLogic();
+		List<Sale> lista=facade.getBuyedSales(email);
+		productos.clear();
+		productos.addAll(lista);
+	}	
+		
 	//Para borrar la venta
 	public String deleteSale(String emailUserUsando) {
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
@@ -127,35 +137,31 @@ public class QuerySaleBean implements Serializable{
 	}
 	
 	//Vende un producto, comprueba antes si es un buyer, y si es asi lo pasa a la fachada
+	//En esencia la comprobacion de si es seller no hace falta ya porque solo se ve el boton si es buyer, pero por si acaso
 	public void buySale(User buyer) {
 		
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
-
-		if(buyer instanceof Seller) {
-			FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.ErrorNoBuyerAccount")));
-		}else {
-			
-			int id=saleSeleccionado.getSaleNumber();
-			int result=facade.buySale(buyer.getEmail(), id);
-			if(result==1) {
-				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.buySale")));
-				productos.remove(saleSeleccionado);
-			}else if(result==0) {
-				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.ErrorNoMoney")));
+		if(buyer!=null) {
+			if(buyer instanceof Seller) {
+				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.ErrorNoBuyerAccount")));
 			}else {
-				FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Error"));
-			}			
-		}	
+				
+				int id=saleSeleccionado.getSaleNumber();
+				int result=facade.buySale(buyer.getEmail(), id);
+				if(result==1) {
+					FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.buySale")));
+					productos.remove(saleSeleccionado);
+				}else if(result==0) {
+					FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.ErrorNoMoney")));
+				}else {
+					FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage("Error"));
+				}			
+			}	
+		}else {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage("Error"));
+		}
 	}
 		
-	//Muestra las que es dueño el buyer
-	public void verMisCompras(String email) {
-		BLFacade facade=BLFacadeBean.getBusinessLogic();
-		List<Sale> lista=facade.getBuyedSales(email);
-		productos.clear();
-		productos.addAll(lista);
-	}
-	
 	//Para obtener el nombre del estado, ya que de normal se guarrda como un numero
 	public String getStatus() {
 		return getStatusStr(saleSeleccionado.getStatus());

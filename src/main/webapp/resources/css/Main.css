@@ -42,3 +42,11 @@ saleInfTitle{
     font-weight: bold;
     margin-right: 15px;
 }
+
+.mensaje-error {
+    color: #c0392b;
+}
+
+.mensaje-exito {
+    color: #27ae60;
+}

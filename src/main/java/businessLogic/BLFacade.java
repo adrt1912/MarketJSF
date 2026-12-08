@@ -11,6 +11,7 @@ import domain.User;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import jakarta.servlet.http.Part;
 
 /**
  * Interface that specifies the business logic.
@@ -26,14 +27,14 @@ public interface BLFacade  {
 	 * @param price
 	 * @param pubDate
 	 * @param sellerEmail
-	 * @param file
+	 * @param archivo
 	 * @return
 	 * @throws ParamNullException
 	 * @throws MustBeLaterThanTodayException
 	 * @throws SaleAlreadyExistException
 	 */
    
-	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, File file) throws  ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException;
+	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, Part archivo) throws  ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException;
 	
 	
 	/**
@@ -60,8 +61,6 @@ public interface BLFacade  {
 	public void initializeBD();
 	
 		
-	public Image downloadImage(String imageName);
-	
 	/**
 	 *  Este metodo devuelve una lista con las ventas realizadas por la cuenta con ese email
 	 * @param email
@@ -77,7 +76,7 @@ public interface BLFacade  {
 	 * @param emailUser
 	 * @return si se ha podido eliminar el Sale
 	 */
-	public boolean deleteSale(Integer numberId,String emailUser);
+	public boolean deleteSale(int numberId,String emailUser);
 	
 	
 	/**
@@ -86,7 +85,7 @@ public interface BLFacade  {
 	 * @param id
 	 * @return
 	 */
-    public int buySale(String emailBuyer,Integer id)  ;
+    public int buySale(String emailBuyer,int id)  ;
     
 	/**
 	 * Crea una cuenta nueva 

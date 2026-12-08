@@ -5,6 +5,7 @@ import businessLogic.BLFacadeImplementationHibernate;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Named;
 
+//Creo que no es necesario, ya que solo acceden a este los otros beans, no las vistas, por si acaso
 @Named("FacadeBean")
 @ApplicationScoped
 /**
@@ -13,7 +14,8 @@ import jakarta.inject.Named;
 public class BLFacadeBean {
     private static BLFacade facadeInterface;
 
-    public BLFacadeBean() {
+    //Es un singletone, solo puede haber una instancia de este
+    private BLFacadeBean() {
         try {
         	if(facadeInterface==null) {
             facadeInterface = new BLFacadeImplementationHibernate();

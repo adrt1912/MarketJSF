@@ -29,7 +29,7 @@
 			<h:inputText value="#{AccountBean.email}"  required="true" id="email" requiredMessage="#{LanguageBean.errorCampoVacio}"></h:inputText>
 		</td>
 		<td>
-			<h:message id="msgEmail" for="email" style="color:red"></h:message>
+			<h:message id="msgEmail" for="email" styleClass="mensaje-error"></h:message>
 		</td>
 	</tr>
 	
@@ -43,7 +43,7 @@
 		</td>
 		
 		<td>
-			<h:message id="msgName" for="name" style="color:red"></h:message>
+			<h:message id="msgName" for="name" styleClass="mensaje-error"></h:message>
 		</td>
 	</tr>
 	
@@ -58,7 +58,7 @@
 		</td>
 		
 		<td>
-			<h:message id="msgPass" for="pass" style="color:red"></h:message>
+			<h:message id="msgPass" for="pass" styleClass="mensaje-error"></h:message>
 		</td>
 	</tr>
 	
@@ -83,7 +83,7 @@
 	
 	<tr>
 		<td>
-		<h:messages id="mensajes" globalOnly="true" style="color:red" />
+		<h:messages id="mensajes" globalOnly="true" styleClass="mensaje-error" />
 		</td>
 	</tr>
 	

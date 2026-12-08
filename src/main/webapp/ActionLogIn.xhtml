@@ -14,13 +14,13 @@
 <table>
 	<tr>
 		<td>
-			<h1><h:outputText value="Hola #{AccountBean.sellerLoged.name}"/></h1>
+			<h1><h:outputText value="#{LanguageBean.saludoText} #{AccountBean.sellerLoged.name}"/></h1>
 		</td>
 	</tr>
 	
 	<tr>
 		<td>
-			<h:outputText value="Saldo: #{AccountBean.saldo}" rendered="#{AccountBean.buyer}"/>
+			<h:outputText value="Saldo: #{AccountBean.saldo}" rendered="#{AccountBean.buyerAccount}"/>
 		</td>
 	</tr>
 	
@@ -58,14 +58,14 @@
 	
 	<tr>
 		<td>
-		<h:messages id="mensajes" globalOnly="true" style="color:red" />
+		<h:messages id="mensajes" globalOnly="true" styleClass="mensaje-exito" />
 		</td>
 	</tr>
 	
 	</table>
 </h:form>
 
-<h:form id="formSaldo" rendered="#{AccountBean.buyer}" styleClass="form-menu">
+<h:form id="formSaldo" rendered="#{AccountBean.buyerAccount}" styleClass="form-menu">
 <table>
 	<tr>
 		<td>
@@ -81,7 +81,7 @@
 	
 	<tr>
 		<td>
-			<h:message for="campoSaldo" style="color:red" />
+			<h:message for="campoSaldo" styleClass="mensaje-error" />
 		</td>
 	</tr>
 	

@@ -1,6 +1,5 @@
 package dataAccess;
 
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.Date;
 import java.util.List;
@@ -102,6 +101,8 @@ public class HibernateDataAccess {
 				newSale.setStatus(status);
 				newSale.setPrice(price);
 				newSale.setPublicationDate(pubDate);
+				if(file!=null)newSale.setFileName(file.getName());
+				else newSale.setFileName(null);
 				newSale.setSeller((Seller) browseUser(sellerEmail));
 
 				em.persist(newSale);
@@ -115,6 +116,7 @@ public class HibernateDataAccess {
 			if (em.getTransaction().isActive()) {
 				em.getTransaction().rollback();
 			}
+			e.printStackTrace();
 			return null;
 		} finally {
 			em.close();
@@ -176,11 +178,6 @@ public class HibernateDataAccess {
 		} finally {
 			em.close();
 		}
-	}
-
-	public BufferedImage getFile(String fileName) {
-		// TODO Auto-generated method stub
-		return null;
 	}
 
 	/**
@@ -289,15 +286,18 @@ public class HibernateDataAccess {
 			
 			Sale salecomprar=em.find(Sale.class, id);
 			Buyer buyercomprador=em.find(Buyer.class, emailBuyer);
+			
 			if(salecomprar!=null &&buyercomprador!=null) {
 				float precio=salecomprar.getPrice();
 				float saldoBuyer=buyercomprador.getSaldo();
-				System.out.println(saldoBuyer);
-				System.out.println(precio);
+				
+				//Si no tiene saldo no se hace
 				if(precio>saldoBuyer) {
 					em.getTransaction().rollback();
 					return 0;
 				}
+				
+				//Si llega aqui es que si tiene saldo y hace la operación
 				salecomprar.getSeller().removeSale(salecomprar);
 				salecomprar.setSeller(null);
 

@@ -1,5 +1,4 @@
 package web.bean;
-import java.io.File;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -37,8 +36,7 @@ public class CreateSaleBean implements Serializable{
 	
 	//Para la imagen, Part es lo que guarda el xhtml, y File el que debemos pasar al metodo create Sale
 	private Part archivo;
-	private File archivoDeCrear;
-	
+
 	//Constructor para que tenga valores el desplegable
 	public CreateSaleBean() {
 		this.tipoStatus = getStatusString();
@@ -60,8 +58,8 @@ public class CreateSaleBean implements Serializable{
 		this.tipoStatus=tipos;
 	}
 	//Para el calendario de la fecha
-	public void onDateSelect(SelectEvent event) {
-		this.fecha=(Date) event.getObject();
+	public void onDateSelect(SelectEvent<Date> event) {
+		this.fecha= event.getObject();
 		checkFecha();
 	}
 	
@@ -108,47 +106,38 @@ public class CreateSaleBean implements Serializable{
 	public void setArchivo(Part archivo) {
 		this.archivo = archivo;
 	}
-
-	public String goBack() {return "cancel";}
-
-	public void bajarImagen() {
-	
-	}
 	
 	//Crear un sale, recibe el email del seller por parametro
 	public void createSale(String email) {
 		//Comprueba qeu hay fecha
 		if(checkFecha())
 			try {
-				//El xhtml al guardar el boton inputFile guarda un objeto Part
-				//El archivo de la imagen mira si es correcto y guarda un File
-				if (archivo != null && archivo.getSize() > 0) {
-					//Crea un archivo con el nombre este
-					archivoDeCrear = File.createTempFile("sale_", ".png");
-					//En el path del nuevo archivo guarda la foto
-					archivo.write(archivoDeCrear.getAbsolutePath());
-				}
-				//Si hay foto
-				if(archivoDeCrear!=null&&email!=null) {
+			
+				if(email!=null) {
 					//Se obtiene el buisness logic y se inserta, si todo bien se muestra un mensaje
 					
-					//Guadra la foto en el codigo para luego poder usarla para mostrar
-					new File("src/main/resources/images").mkdirs(); 
 					BLFacade facade = BLFacadeBean.getBusinessLogic();
 					
-					Sale u=facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, email, archivoDeCrear);
-					if(u!=null)FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
-					else FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ErrorBuyerAccount")));
+					//Se pasan los datos
+					Sale u=facade.createSale(titulo, descripcion, tipoStatus.indexOf(status), precio, fecha, email, archivo);
+					if(u!=null) {
+						//Todo correcto
+						FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ProductCreated")));
+					}
+					else {
+						//Algo falló
+						FacesContext.getCurrentInstance().addMessage(null,new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ErrorBuyerAccount")));
+					}
 
 					//Se reinician los valores
 					setArchivo(null);
-					archivoDeCrear=null;
 					setTitulo(null);
 					setPrecio(0);
 					setDescripcion(null);
+					setFecha(null);
 				}else {
 					//Si no hay foto pone un texto error junto al boton de subir
-					FacesContext.getCurrentInstance().addMessage("form:campoArchivo", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorFileNotUploadedException")));
+					FacesContext.getCurrentInstance().addMessage("form:campoArchivo", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("DataAccess.ErrorAccount")));
 				}
 			} catch (SaleAlreadyExistException e1) {
 				//No compruebo si ya existe, ya que sino salta una excepcion y entra aqui
@@ -161,7 +150,7 @@ public class CreateSaleBean implements Serializable{
 			}
 	}
 	
-	//Comprueba qeu hay fecha rellenada o si es correcta
+	//Comprueba que hay fecha rellenada o si es correcta
 	public boolean checkFecha() {
 		if(fecha==null) {
 			FacesContext.getCurrentInstance().addMessage("form:campoFecha", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.DateNull")));
@@ -183,6 +172,7 @@ public class CreateSaleBean implements Serializable{
 			return new ArrayList<String>(Arrays.asList("Berria","Oso Ona","Egokia","Oso zaharra"));
 		return new ArrayList<String>(Arrays.asList("Nuevo","Muy Bueno","Aceptable","Lo ha dado todo"));
 	}
+	
 	public static String getStatus(int t) {
 		ArrayList<String> status=getStatusString();
 		if(status!=null) return status.get(t);

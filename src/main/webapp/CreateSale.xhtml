@@ -17,23 +17,36 @@
 		<tr>
 			<h2><h:outputText value="#{LanguageBean.createSaleText}"></h:outputText></h2>
 		</tr>
+		
 		<tr>
-			<td><h4><h:outputText value="#{LanguageBean.tituloText}"/></h4></td>
-			<td><h:inputText id="campoTitulo" value="#{CreateSale.titulo}" required="true"
-							requiredMessage="#{LanguageBean.errorCampoVacio}"
-				></h:inputText></td>
-				<td>	
-					<h:message for="campoTitulo" style="color:red" />
-				</td>
+			<td>
+				<h4><h:outputText value="#{LanguageBean.tituloText}"/></h4>
+			</td>
+			
+			<td>
+				<h:inputText id="campoTitulo" value="#{CreateSale.titulo}" required="true"
+							requiredMessage="#{LanguageBean.errorCampoVacio}">
+				</h:inputText>
+			</td>
+			
+			<td>	
+				<h:message for="campoTitulo" styleClass="mensaje-error" />
+			</td>
 		</tr>
 
 		<tr>
-			<td><h4><h:outputText value="#{LanguageBean.descripcionText}"/></h4></td>
-			<td><h:inputText id="campoDescripcion" value="#{CreateSale.descripcion}" required="true"
+			<td>
+				<h4><h:outputText value="#{LanguageBean.descripcionText}"/></h4>
+			</td>
+			
+			<td>
+				<h:inputText id="campoDescripcion" value="#{CreateSale.descripcion}" required="true"
 							requiredMessage="#{LanguageBean.errorCampoVacio}">
-				</h:inputText></td>
+				</h:inputText>
+			</td>
+			
 			<td>		
-				<h:message for="campoDescripcion" style="color:red" />
+				<h:message for="campoDescripcion" styleClass="mensaje-error" />
 			</td>
 		</tr>
 		
@@ -41,17 +54,19 @@
 			<td>
 				<h4><h:outputText value="#{LanguageBean.precioText}"/></h4>
 			</td>
+			
 			<td>
 				<h:inputText id="campoPrecio" value="#{CreateSale.precio}"
 								required="true"
-								validatorMessage="El precio ha de ser mayor a 0"
-								converterMessage="Ha de ser un numero"
+								validatorMessage="#{LanguageBean.errSaldoGreaterThan0}"
+								converterMessage="#{LanguageBean.errorDataSumSaldo}"
 								requiredMessage="#{LanguageBean.errorCampoVacio}">
 				<f:validateDoubleRange minimum="0.1"></f:validateDoubleRange>
 				</h:inputText>
 			</td>
+			
 			<td>
-				<h:message for="campoPrecio" style="color:red" />
+				<h:message for="campoPrecio" styleClass="mensaje-error" />
 			</td>
 		</tr>
 		
@@ -59,6 +74,7 @@
 			<td>
 				<h4><h:outputText value="#{LanguageBean.fechaText}"/></h4>
 			</td>
+			
 			<td>
 				<p:datePicker id="campoFecha" value="#{CreateSale.fecha}" pattern="dd/MM/yyyy"
 					requiredMessage="#{LanguageBean.errorCampoVacio}" inline="false" required="true">
@@ -68,14 +84,17 @@
 			</td>
 			
 			<td>		
-				<h:message id="msgFecha" for="campoFecha" style="color:red" />
+				<h:message id="msgFecha" for="campoFecha" styleClass="mensaje-error" />
 			</td>
 		</tr>
 		
 		<tr>
-			<td><h4><h:outputText value="#{LanguageBean.statusText}"></h:outputText></h4></td>
-				<td><h:selectOneMenu value="#{CreateSale.status}"
-						>
+			<td>
+				<h4><h:outputText value="#{LanguageBean.statusText}"></h:outputText></h4>
+			</td>
+			
+			<td>
+				<h:selectOneMenu value="#{CreateSale.status}">
 				<f:selectItems value="#{CreateSale.tipoStatus}"/>
 				<f:ajax event="change" listener="#{CreateSale.statusListener}"/>
 				</h:selectOneMenu>
@@ -90,8 +109,9 @@
 			<td>	
 				<h:inputFile value="#{CreateSale.archivo}" id="campoArchivo"></h:inputFile>	
 			</td>
+		
 			<td>
-				<h:message for="campoArchivo" style="color:red"/>
+				<h:message for="campoArchivo" styleClass="mensaje-error"/>
 			</td>
 		</tr>
 		
@@ -99,12 +119,13 @@
 			<td>
 			<h:commandButton styleClass="button" rendered="#{!AccountBean.buyerAccount}" value="#{LanguageBean.createProductText}" action="#{CreateSale.createSale(AccountBean.sellerLoged.email)}" ></h:commandButton>
 			<h:outputText styleClass="aviso-rol" rendered="#{AccountBean.buyerAccount}" value="#{LanguageBean.errorBuyerAccountText}"></h:outputText>
-			<h:commandButton styleClass="button" value="#{LanguageBean.cancelText}" action="#{CreateSale.goBack}" immediate="true"></h:commandButton>
+			<h:commandButton styleClass="button" value="#{LanguageBean.cancelText}" action="cancel" immediate="true"></h:commandButton>
 			</td>
 		</tr>
+		
 		<tr>
 			<td>
-			<h:messages id="mensajesErrGeneral" globalOnly="true" style="color:red"/>
+			<h:messages id="mensajesErrGeneral" globalOnly="true" styleClass="mensaje-exito"/>
 			</td>
 		</tr>
 		

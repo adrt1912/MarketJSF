@@ -30,7 +30,7 @@ public class AccountBean implements Serializable{
 	private String name;
 	private float saldoSumar;
 
-	private List<String> listaTipos=new ArrayList<>();;
+	private List<String> listaTipos=new ArrayList<>();
 	private String userType;
 
 	public AccountBean() {
@@ -114,16 +114,12 @@ public class AccountBean implements Serializable{
 		setSellerLoged(null);
 		return "cancel";
 	}
-		
-	public boolean isBuyer() {
-		return sellerLoged instanceof Buyer;
-	}
 	
-	public Float getSaldoSumar() {
+	public float getSaldoSumar() {
 		return saldoSumar;
 	}
 
-	public void setSaldoSumar(Float saldoSumar) {
+	public void setSaldoSumar(float saldoSumar) {
 		this.saldoSumar = saldoSumar;
 	}
 
@@ -140,7 +136,7 @@ public class AccountBean implements Serializable{
 		BLFacade facade=BLFacadeBean.getBusinessLogic();
 		
 		//Comprobacion de errores en email
-		if(email.equals("")||email==null||!email.contains("@")) {
+		if(email==null||email.equals("")||!email.contains("@")) {
 			FacesContext.getCurrentInstance().addMessage("form:email", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("Acces.ErroremailRegister")));
 			return"";
 		}
@@ -164,9 +160,6 @@ public class AccountBean implements Serializable{
 			return "";
 		}
 		if(r!=0) {
-			s.setEmail(email);
-			s.setPassword(pass);
-			s.setName(name);
 			setSellerLoged(s);
 			limpiarCampos();
 			return "OkNewAccount";			
@@ -177,6 +170,7 @@ public class AccountBean implements Serializable{
 		}
 	}
 	
+	//se suma el saldo indicado en la variable saldoSumer
 	public void sumSaldo() {
 		if(sellerLoged instanceof Buyer) {
 			BLFacade facade=BLFacadeBean.getBusinessLogic();

@@ -48,22 +48,8 @@ public class Sale implements Serializable {
 		this.pubDate=pubDate;
 		if (file!=null) {
 		    this.fileName=file.getName();
-			try {
-				BufferedImage img1 = ImageIO.read(file);
-
-				String path="src/main/resources/images/";
-				File outputfile = new File(path+file.getName());
-		    
-		    
-			   ImageIO.write(img1, "png", outputfile);  // ignore returned boolean
-
-			} catch(IOException ex) {
-				//System.out.println("Write error for " + outputfile.getPath()  ": " + ex.getMessage());
 		}
-		}
-
 		this.seller = seller;
-		
 	}
 	
 	/**
@@ -71,7 +57,7 @@ public class Sale implements Serializable {
 	 * 
 	 * @return the sale number
 	 */
-	public Integer getSaleNumber() {
+	public int getSaleNumber() {
 		return saleNumber;
 	}
 
@@ -236,6 +222,10 @@ public class Sale implements Serializable {
 	
 	public String toString(){
 		return saleNumber+";"+title+";"+price;  
+	}
+
+	public void setFileName(String nameFile) {
+		this.fileName=nameFile;
 	}
 	
 }

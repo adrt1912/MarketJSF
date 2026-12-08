@@ -170,5 +170,9 @@ public class LanguageBean implements Serializable {
 	public String getErrorBuyerAccountText() {
 		return ResourceBundle.getBundle("Etiquetas").getString("CreateSaleGUI.ErrorBuyerAccount");
 	}
-	
+
+	public String getSaludoText (){
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.saludo");
+	}
+
 }

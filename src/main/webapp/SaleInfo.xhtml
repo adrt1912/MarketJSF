@@ -72,15 +72,28 @@
 	
 	<tr>
 		<td>
+			<h4><h:outputText value="#{LanguageBean.imageText}" rendered="#{querySale.saleSeleccionado.file !=null}"></h:outputText></h4>
+		</td>
+		
+		<td>
+			<h:graphicImage value="/resources/images/#{querySale.saleSeleccionado.file}"
+				rendered="#{querySale.saleSeleccionado.file != null}"
+				style="max-width: 250px;" />
+		</td>
+	
+	</tr>
+	
+	<tr>
+		<td>
 			<h:commandButton styleClass="button" value="#{LanguageBean.comprarText}" rendered="#{AccountBean.buyerAccount and querySale.buyable}" action="#{querySale.buySale(AccountBean.sellerLoged)}"></h:commandButton>
-			<h:outputText id="errorCompra" style="color:red"></h:outputText>
+			<h:outputText id="errorCompra" styleClass="mensaje-error" ></h:outputText>
 					
 			<!--  en el render lo he puesto la condicion directamente ya que si paso el email como parametro a una funcion se pone en rojo-->
 			<h:commandButton styleClass="danger"
 					rendered="#{ (querySale.saleSeleccionado.seller != null and AccountBean.sellerLoged.email eq querySale.saleSeleccionado.seller.email) or (querySale.saleSeleccionado.buyer != null and AccountBean.sellerLoged.email eq querySale.saleSeleccionado.buyer.email)}"
 					id="butonBorrar" value="#{LanguageBean.deleteText}"
 					action="#{querySale.deleteSale(AccountBean.sellerLoged.email)}" onclick="if (!confirm('¿Estás seguro?')) return false"></h:commandButton>
-			<h:outputText id="errorDelete" style="color:red"></h:outputText>
+			<h:outputText id="errorDelete" styleClass="mensaje-error" ></h:outputText>
 			
 			<h:commandButton styleClass="button" value="#{LanguageBean.cancelText}" action="cancel"></h:commandButton>
 		</td>
@@ -88,7 +101,7 @@
 	
 	</table>
 </h:form>
-<h:messages id="mensajes"  style="color:red" />
+<h:messages id="mensajes"  styleClass="mensaje-error"  />
 </h:body>
 </f:view>
 </html>
