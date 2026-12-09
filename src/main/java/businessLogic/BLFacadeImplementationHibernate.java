@@ -79,12 +79,6 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 		return dbManager.getPublishedSalesByEmail(email, igual);
 	}
 
-	//Obtiene las ventas publicadas , creo que no se usa
-	public List<Sale> getPublishedSales(String desc, Date pubDate) {
-		List<Sale> sales=dbManager.getPublishedSales(desc,pubDate);
-		return sales;
-	}
-		
 	//Elimina una venta, recibe el id y el email
 	public boolean deleteSale(int numberId,String emailUser) {
 		return dbManager.deleteSale(numberId,emailUser);

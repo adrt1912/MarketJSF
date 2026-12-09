@@ -46,15 +46,6 @@ public interface BLFacade  {
 	public List<Sale> getSales(String desc);
 	
 	/**
-	 * 	 * This method retrieves the products that contain a desc text in a title and the publicationDate today or before
-	 * @param desc the text to search
-	 * @param pubDate the date  of the publication date
-	 * @return collection of sales that contain desc and published before pubDate
-	 */
-	public List<Sale> getPublishedSales(String desc, Date pubDate);
-
-	
-	/**
 	 * This method calls the data access to initialize the database with some sellers and products.
 	 * It is only invoked  when the option "initialize" is declared in the tag dataBaseOpenMode of resources/config.xml file
 	 */	

@@ -103,7 +103,7 @@ public class HibernateDataAccess {
 				newSale.setPublicationDate(pubDate);
 				if(file!=null)newSale.setFileName(file.getName());
 				else newSale.setFileName(null);
-				newSale.setSeller((Seller) browseUser(sellerEmail));
+				newSale.setSeller((Seller) u);
 
 				em.persist(newSale);
 
@@ -140,40 +140,6 @@ public class HibernateDataAccess {
 			return listaResult;
 		} catch (Exception e) {
 			e.printStackTrace();
-			return null;
-		} finally {
-			em.close();
-		}
-	}
-
-	/**
-	 * Devuelve la lista de Sales que estan publicadas y que contienen el parametro
-	 * desc en el titulo
-	 * 
-	 * @param desc
-	 * @param pubDate
-	 * @return lista de sales encontrada y publicada
-	 */
-
-	public List<Sale> getPublishedSales(String desc, Date pubDate) {
-
-		EntityManager em = JPAUtil.getEntityManager();
-		try {
-
-			em.getTransaction().begin();
-			TypedQuery<Sale> tipedQuery = em.createQuery("select s from Sale s where s.title like :desc and s.pubDate>=:pubDate and s.seller is not null",
-					Sale.class);
-			tipedQuery.setParameter("desc", "%" + desc + "%");
-			tipedQuery.setParameter("pubDate", pubDate);
-
-			List<Sale> listaResult = tipedQuery.getResultList();
-			em.getTransaction().commit();
-			return listaResult;
-
-		} catch (Exception e) {
-			if (em.getTransaction().isActive()) {
-				em.getTransaction().rollback();
-			}
 			return null;
 		} finally {
 			em.close();
@@ -303,7 +269,7 @@ public class HibernateDataAccess {
 
 				salecomprar.setBuyer(buyercomprador);
 				buyercomprador.addProducto(salecomprar);
-				updateSaldoBuyer(buyercomprador,0,salecomprar.getPrice());
+				buyercomprador.setSaldo(saldoBuyer - precio);
 				
 				em.getTransaction().commit();
 				return 1;

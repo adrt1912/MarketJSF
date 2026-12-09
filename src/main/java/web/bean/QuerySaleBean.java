@@ -9,6 +9,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import businessLogic.BLFacade;
+import domain.Buyer;
 import domain.Sale;
 import domain.Seller;
 import domain.User;
@@ -150,7 +151,12 @@ public class QuerySaleBean implements Serializable{
 				int result=facade.buySale(buyer.getEmail(), id);
 				if(result==1) {
 					FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.buySale")));
+					//Para que se actualize el saldo del buyer que se esta mostrando
+					Buyer b=(Buyer) buyer;
+					b.setSaldo(b.getSaldo()-saleSeleccionado.getPrice());
+					
 					productos.remove(saleSeleccionado);
+					
 				}else if(result==0) {
 					FacesContext.getCurrentInstance().addMessage("form:errorCompra", new FacesMessage(ResourceBundle.getBundle("Etiquetas").getString("ShowSaleGUI.ErrorNoMoney")));
 				}else {
