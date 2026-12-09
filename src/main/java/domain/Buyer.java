@@ -17,7 +17,7 @@ public class Buyer extends User implements Serializable {
 
 	private float saldo;
 	
-	@OneToMany(fetch=FetchType.EAGER,mappedBy="buyer",cascade=CascadeType.PERSIST)
+	@OneToMany(fetch=FetchType.EAGER,mappedBy="buyer",cascade= {CascadeType.REMOVE,CascadeType.PERSIST})
 	private List<Sale> productosComprados;
 	
 	public Buyer() {
