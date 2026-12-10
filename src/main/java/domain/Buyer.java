@@ -1,6 +1,7 @@
 package domain;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -18,7 +19,7 @@ public class Buyer extends User implements Serializable {
 	private float saldo;
 	
 	@OneToMany(fetch=FetchType.EAGER,mappedBy="buyer",cascade= {CascadeType.REMOVE,CascadeType.PERSIST})
-	private List<Sale> productosComprados;
+	private List<Sale> productosComprados=new ArrayList<Sale>();
 	
 	public Buyer() {
 		super();

@@ -86,30 +86,33 @@ public class HibernateDataAccess {
 	 * @return la sale creada
 	 */
 
-	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, File file) {
+	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail,
+			File file) {
 
 		EntityManager em = JPAUtil.getEntityManager();
 
 		try {
 
 			em.getTransaction().begin();
-			User u=em.find(User.class, sellerEmail);
-			if(u instanceof Seller) {
+			User u = em.find(User.class, sellerEmail);
+			if (u instanceof Seller) {
 				Sale newSale = new Sale();
 				newSale.setTitle(title);
 				newSale.setDescription(description);
 				newSale.setStatus(status);
 				newSale.setPrice(price);
 				newSale.setPublicationDate(pubDate);
-				if(file!=null)newSale.setFileName(file.getName());
-				else newSale.setFileName(null);
+				if (file != null)
+					newSale.setFileName(file.getName());
+				else
+					newSale.setFileName(null);
 				newSale.setSeller((Seller) u);
 
 				em.persist(newSale);
 
 				em.getTransaction().commit();
 				return newSale;
-			}else {
+			} else {
 				return null;
 			}
 		} catch (Exception e) {
@@ -134,7 +137,8 @@ public class HibernateDataAccess {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 
-			TypedQuery<Sale> tipedQuery = em.createQuery(" select s from Sale s where s.title like :desc and s.seller is not null", Sale.class);
+			TypedQuery<Sale> tipedQuery = em
+					.createQuery(" select s from Sale s where s.title like :desc and s.seller is not null", Sale.class);
 			tipedQuery.setParameter("desc", "%" + desc + "%");
 			List<Sale> listaResult = tipedQuery.getResultList();
 			return listaResult;
@@ -201,7 +205,7 @@ public class HibernateDataAccess {
 				// Se busca tanto el seller como la sale a borrar
 				Seller seller = em.find(Seller.class, emailUser);
 				Sale saleABorrar = em.find(Sale.class, id);
-				Buyer buyerDueño=em.find(Buyer.class, emailUser);
+				Buyer buyerDueño = em.find(Buyer.class, emailUser);
 
 				// Se comprueba que los parametros son correctos y que la sale es del seller que
 				// lo borra
@@ -212,8 +216,9 @@ public class HibernateDataAccess {
 					em.remove(saleABorrar);
 					em.getTransaction().commit();
 					return true;
-					//Igual es una compra, tambien se pueden borrar
-				}else if(buyerDueño!=null && saleABorrar!=null && emailUser.equals(saleABorrar.getBuyer().getEmail())) {
+					// Igual es una compra, tambien se pueden borrar
+				} else if (buyerDueño != null && saleABorrar != null
+						&& emailUser.equals(saleABorrar.getBuyer().getEmail())) {
 					buyerDueño.removeSale(saleABorrar);
 					em.remove(saleABorrar);
 					em.getTransaction().commit();
@@ -221,7 +226,7 @@ public class HibernateDataAccess {
 				}
 
 			}
-			
+
 			// Si llega aqui es que no se ha podido borrar el sale
 			em.getTransaction().rollback();
 			return false;
@@ -237,86 +242,89 @@ public class HibernateDataAccess {
 	}
 
 	/**
-	 * Compra una venta en caso de que tenga dinero, se la quita al seller y lo añade al buyer
+	 * Compra una venta en caso de que tenga dinero, se la quita al seller y lo
+	 * añade al buyer
+	 * 
 	 * @param emailBuyer
 	 * @param id
 	 * @return devuelve 1 si ha ido todo bien, 0 si no tiene saldo y -1 otro error
 	 */
-	public int buySale(String emailBuyer,Integer id) {
-		
-		EntityManager em=JPAUtil.getEntityManager();
-		
+	public int buySale(String emailBuyer, Integer id) {
+
+		EntityManager em = JPAUtil.getEntityManager();
+
 		try {
-			
+
 			em.getTransaction().begin();
-			
-			Sale salecomprar=em.find(Sale.class, id);
-			Buyer buyercomprador=em.find(Buyer.class, emailBuyer);
-			
-			if(salecomprar!=null &&buyercomprador!=null) {
-				float precio=salecomprar.getPrice();
-				float saldoBuyer=buyercomprador.getSaldo();
-				
-				//Si no tiene saldo no se hace
-				if(precio>saldoBuyer) {
+
+			Sale salecomprar = em.find(Sale.class, id);
+			Buyer buyercomprador = em.find(Buyer.class, emailBuyer);
+
+			if (salecomprar != null && buyercomprador != null) {
+				float precio = salecomprar.getPrice();
+				float saldoBuyer = buyercomprador.getSaldo();
+
+				// Si no tiene saldo no se hace
+				if (precio > saldoBuyer) {
 					em.getTransaction().rollback();
 					return 0;
 				}
-				
-				//Si llega aqui es que si tiene saldo y hace la operación
+
+				// Si llega aqui es que si tiene saldo y hace la operación
 				salecomprar.getSeller().removeSale(salecomprar);
 				salecomprar.setSeller(null);
 
 				salecomprar.setBuyer(buyercomprador);
 				buyercomprador.addProducto(salecomprar);
 				buyercomprador.setSaldo(saldoBuyer - precio);
-				
+
 				em.getTransaction().commit();
 				return 1;
 			}
 			em.getTransaction().rollback();
-			
-		}catch(Exception e) {
-			if(em.getTransaction().isActive()) {
+
+		} catch (Exception e) {
+			if (em.getTransaction().isActive()) {
 				em.getTransaction().rollback();
 			}
 			e.printStackTrace();
 			return -1;
-		}finally {
+		} finally {
 			em.close();
 		}
 		return -1;
 	}
-	
+
 	/**
 	 * Obtiene las compras del buyer
+	 * 
 	 * @param emailBuyer
 	 * @return la lista de sales
 	 */
-	
-	public List<Sale> getBuyedSales(String emailBuyer){
-		EntityManager em=JPAUtil.getEntityManager();
+
+	public List<Sale> getBuyedSales(String emailBuyer) {
+		EntityManager em = JPAUtil.getEntityManager();
 		try {
-			
+
 			em.getTransaction().begin();
-			TypedQuery <Sale> query =em.createQuery("select s from Sale s where :emailBuyer=s.buyer.email",Sale.class);
+			TypedQuery<Sale> query = em.createQuery("select s from Sale s where :emailBuyer=s.buyer.email", Sale.class);
 			query.setParameter("emailBuyer", emailBuyer);
-			List<Sale> resultList=query.getResultList();
+			List<Sale> resultList = query.getResultList();
 			em.getTransaction().commit();
 
 			return resultList;
-			
-		}catch(Exception e) {
+
+		} catch (Exception e) {
 			e.printStackTrace();
-			if(em.getTransaction().isActive()) {
+			if (em.getTransaction().isActive()) {
 				em.getTransaction().rollback();
 			}
 			return null;
-		}finally {
+		} finally {
 			em.close();
 		}
 	}
-	
+
 	/**
 	 * Obtiene el usuario que se busca por el email
 	 * 
@@ -328,7 +336,7 @@ public class HibernateDataAccess {
 
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
-			User userEncontrado=em.find(User.class, email);
+			User userEncontrado = em.find(User.class, email);
 			return userEncontrado;
 
 		} catch (Exception e) {
@@ -366,26 +374,29 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
-	
+
 	/**
 	 * Actualiza el saldo del Buyer sumando y restando los parametros
+	 * 
 	 * @param sellerLoged
 	 */
-	
-	public void updateSaldoBuyer(Buyer buyer, float saldoSum,float saldoRest) {
-		EntityManager em=JPAUtil.getEntityManager();
-		
+
+	public void updateSaldoBuyer(Buyer buyer, float saldoSum, float saldoRest) {
+		EntityManager em = JPAUtil.getEntityManager();
+
 		try {
 			em.getTransaction().begin();
-			Buyer buyerBd=em.find(Buyer.class,buyer.getEmail());
-			float saldo=buyer.getSaldo();
-			buyer.setSaldo(saldo+saldoSum-saldoRest);
-			buyerBd.setSaldo(saldo+saldoSum-saldoRest);
+			Buyer buyerBd = em.find(Buyer.class, buyer.getEmail());
+			float saldo = buyer.getSaldo();
+			buyer.setSaldo(saldo + saldoSum - saldoRest);
+			buyerBd.setSaldo(saldo + saldoSum - saldoRest);
 			em.getTransaction().commit();
-		}catch(Exception e) {
+		} catch (Exception e) {
 			e.printStackTrace();
-			em.getTransaction().rollback();
-		}finally {
+			if(em.getTransaction().isActive()){
+				em.getTransaction().rollback();
+			}
+		} finally {
 			em.close();
 		}
 	}

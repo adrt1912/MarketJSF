@@ -84,7 +84,7 @@ public class AccountBean implements Serializable{
 		setEmail(null);
 		setPass(null);
 		setName(null);
-		setUserType(null);
+		setUserType(listaTipos.get(0));
 	}
 	
 	//Hace login, mira si esta bien el email y la contraseña y si es asi lo guarda y cambia de pantalla

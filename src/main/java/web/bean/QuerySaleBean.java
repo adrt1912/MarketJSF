@@ -70,10 +70,14 @@ public class QuerySaleBean implements Serializable{
 	}
 	
 	public String getParseDate() {
+		//Por si acaso
+		if(saleSeleccionado==null) return "";
 		return new SimpleDateFormat("dd-MM-yyyy").format(saleSeleccionado.getPublicationDate());
 	}
 	
 	public String getImage() {
+		//Por si acaso
+		if(saleSeleccionado==null) return "";
 		return saleSeleccionado.getFile();
 	}
 	
@@ -170,12 +174,14 @@ public class QuerySaleBean implements Serializable{
 		
 	//Para obtener el nombre del estado, ya que de normal se guarrda como un numero
 	public String getStatus() {
+		//Por si acaso
+		if(saleSeleccionado==null) return "";
 		return getStatusStr(saleSeleccionado.getStatus());
 	}
 	
 	//Devuelve si es comprable, si lo vende un seller
 	public boolean isBuyable() {
-		return saleSeleccionado.getSeller() !=null;
+		return saleSeleccionado.getSeller() !=null && saleSeleccionado.getBuyer()==null;
 	}
 	
 	public static ArrayList<String> getStatusArr() {

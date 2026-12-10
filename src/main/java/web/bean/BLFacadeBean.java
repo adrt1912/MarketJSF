@@ -12,18 +12,11 @@ import jakarta.inject.Named;
  * Bean de acceso a la BD y a la fachada
  */
 public class BLFacadeBean {
-    private static BLFacade facadeInterface;
+	
+	//Es unico, por tando aplicamos el patrón singletone
+    private static BLFacade facadeInterface=new BLFacadeImplementationHibernate();;
 
-    //Es un singletone, solo puede haber una instancia de este
-    private BLFacadeBean() {
-        try {
-        	if(facadeInterface==null) {
-            facadeInterface = new BLFacadeImplementationHibernate();
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+    public BLFacadeBean() {}
 
     public static BLFacade getBusinessLogic() {
         if (facadeInterface == null) new BLFacadeBean();

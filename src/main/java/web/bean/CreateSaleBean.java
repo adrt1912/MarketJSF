@@ -165,7 +165,7 @@ public class CreateSaleBean implements Serializable{
 	
 	//De la clase del gui, solo para obtener lso estados del producto
 	public static ArrayList<String> getStatusString() {
-		String lang=Locale.getDefault().getLanguage();
+		String lang=Locale.getDefault().toString();
 		if (lang.compareTo("en")==0) 
 			return new ArrayList<String>(Arrays.asList("New","Very Good","Acceptable","Very Used"));
 		if (lang.compareTo("eus")==0) 
