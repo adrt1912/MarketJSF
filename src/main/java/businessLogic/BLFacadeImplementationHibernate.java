@@ -136,5 +136,11 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 	public List<Sale> getBuyedSales(String emailBuyer){
 		return dbManager.getBuyedSales(emailBuyer);
 	}
+	
+	//Para eliminar una cuenta
+	public boolean deleteAccount(String email) {
+		return dbManager.deleteAccount(email);
+	}
+	
 }
 

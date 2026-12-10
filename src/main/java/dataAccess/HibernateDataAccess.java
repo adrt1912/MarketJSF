@@ -400,4 +400,36 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
+
+	/**
+	 * Borra la cuenta
+	 * @param email
+	 * @return
+	 */
+	public boolean deleteAccount(String email) {
+		
+		EntityManager em=JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			
+			User userdelete=em.find(User.class, email);
+			em.remove(userdelete);
+			em.getTransaction().commit();
+			
+			return true;
+		}catch(Exception e) {
+			if(em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			return false;
+		}finally {
+			em.close();
+		}
+		
+		
+	}
+
+
 }
+
+

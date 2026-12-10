@@ -53,6 +53,7 @@
 	<tr>
 		<td>
 			<h:commandButton styleClass="button" value="#{LanguageBean.logOutText}" action="#{AccountBean.cancel}" immediate="true"></h:commandButton>
+			<h:commandButton styleClass="danger" value="#{LanguageBean.deleteAccountText}" action="#{AccountBean.deleteAccount}" onclick="if (!confirm('¿Estás seguro? Esta acción no se podra deshacer')) return false"></h:commandButton> 
 		</td>
 	</tr>
 	
@@ -60,7 +61,7 @@
 		<td>
 		<h:messages id="mensajes" globalOnly="true" styleClass="mensaje-exito" />
 		</td>
-	</tr>
+	</tr> 
 	
 	</table>
 </h:form>

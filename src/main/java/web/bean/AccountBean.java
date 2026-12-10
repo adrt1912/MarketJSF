@@ -170,6 +170,19 @@ public class AccountBean implements Serializable{
 		}
 	}
 	
+	//Para eliminar la cuenta
+	public String deleteAccount() {
+		if(sellerLoged!=null) {
+			BLFacade facade=BLFacadeBean.getBusinessLogic();
+			boolean result=facade.deleteAccount(sellerLoged.getEmail());
+			if(result) return "cancel";
+			return "";
+		}else {
+			return "";
+		}
+	}
+	
+	
 	//se suma el saldo indicado en la variable saldoSumer
 	public void sumSaldo() {
 		if(sellerLoged instanceof Buyer) {

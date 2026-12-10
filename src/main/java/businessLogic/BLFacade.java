@@ -107,5 +107,12 @@ public interface BLFacade  {
 	 * @return
 	 */
 	public List<Sale> getBuyedSales(String emailBuyer);
+	
+	/**
+	 * Borra una cuenta
+	 * @param email
+	 * @return si se ha podido borrar
+	 */
+	public boolean deleteAccount(String email);
 
 }

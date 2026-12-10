@@ -174,5 +174,10 @@ public class LanguageBean implements Serializable {
 	public String getSaludoText (){
 		return ResourceBundle.getBundle("Etiquetas").getString("Acces.saludo");
 	}
-
+	
+	public String getDeleteAccountText() {
+		return ResourceBundle.getBundle("Etiquetas").getString("Acces.deleteAccount");
+		}
+	
+	
 }
