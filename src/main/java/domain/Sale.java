@@ -1,12 +1,8 @@
 package domain;
 
-import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 import java.io.Serializable;
 import java.util.Date;
-
-import javax.imageio.ImageIO;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
