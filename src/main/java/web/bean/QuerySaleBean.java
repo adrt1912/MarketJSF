@@ -184,6 +184,8 @@ public class QuerySaleBean implements Serializable{
 		return saleSeleccionado.getSeller() !=null && saleSeleccionado.getBuyer()==null;
 	}
 	
+	
+	
 	public static ArrayList<String> getStatusArr() {
 		String lang=Locale.getDefault().toString();
 		if (lang.compareTo("en")==0) 

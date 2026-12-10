@@ -39,28 +39,28 @@ public class BLFacadeImplementationHibernate  implements BLFacade {
 		
 		if(file!=null&&file.getSize()!=0) {
 			//Los archivos que accede jsf son esta ruta
-			String rutaCarpeta = FacesContext.getCurrentInstance()
-		        .getExternalContext()
-		        .getRealPath("/resources/images");
+			try {
+				String rutaCarpeta = FacesContext.getCurrentInstance().getExternalContext().getRealPath("/resources/images");
 
 				//Crea la carpte si no existe
-			File carpeta = new File(rutaCarpeta);
-			if (!carpeta.exists()) {
-		    	carpeta.mkdirs();
-			}
+				File carpeta = new File(rutaCarpeta);
+				if (!carpeta.exists()) {
+					carpeta.mkdirs();
+				}
 
-			//Le da nombre aleatorio y que no coincida con otro nombre y lo añade
-			String nombreArchivo = "sale_" +UUID.randomUUID() + ".png";
-			File archivoDeCrear = new File(carpeta, nombreArchivo);
-			try {
+				//Le da nombre aleatorio y que no coincida con otro nombre y lo añade, se usa UUID ya que aun no podemos usar el id de la venta, ya que no se ha creado aun
+				String nombreArchivo = "sale_" +UUID.randomUUID() + ".png";
+				File archivoDeCrear = new File(carpeta, nombreArchivo);
+		
 				file.write(archivoDeCrear.getAbsolutePath());
+				Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, archivoDeCrear);
+				return product;
 			} catch (IOException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
-			}
-		
-			Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, archivoDeCrear);
-			return product;
+				Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, null);
+				return product;
+			}	
 		}
 		else {
 			Sale product=dbManager.createSale(title, description, status, price, pubDate, sellerEmail, null);

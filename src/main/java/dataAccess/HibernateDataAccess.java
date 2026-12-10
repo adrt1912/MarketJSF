@@ -86,8 +86,7 @@ public class HibernateDataAccess {
 	 * @return la sale creada
 	 */
 
-	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail,
-			File file) {
+	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, File file) {
 
 		EntityManager em = JPAUtil.getEntityManager();
 
@@ -137,8 +136,7 @@ public class HibernateDataAccess {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 
-			TypedQuery<Sale> tipedQuery = em
-					.createQuery(" select s from Sale s where s.title like :desc and s.seller is not null", Sale.class);
+			TypedQuery<Sale> tipedQuery = em.createQuery(" select s from Sale s where s.title like :desc and s.seller is not null", Sale.class);
 			tipedQuery.setParameter("desc", "%" + desc + "%");
 			List<Sale> listaResult = tipedQuery.getResultList();
 			return listaResult;
@@ -217,14 +215,12 @@ public class HibernateDataAccess {
 					em.getTransaction().commit();
 					return true;
 					// Igual es una compra, tambien se pueden borrar
-				} else if (buyerDueño != null && saleABorrar != null
-						&& emailUser.equals(saleABorrar.getBuyer().getEmail())) {
+				} else if (buyerDueño != null && saleABorrar != null && emailUser.equals(saleABorrar.getBuyer().getEmail())) {
 					buyerDueño.removeSale(saleABorrar);
 					em.remove(saleABorrar);
 					em.getTransaction().commit();
 					return true;
 				}
-
 			}
 
 			// Si llega aqui es que no se ha podido borrar el sale
@@ -386,10 +382,12 @@ public class HibernateDataAccess {
 
 		try {
 			em.getTransaction().begin();
+			
 			Buyer buyerBd = em.find(Buyer.class, buyer.getEmail());
 			float saldo = buyer.getSaldo();
 			buyer.setSaldo(saldo + saldoSum - saldoRest);
 			buyerBd.setSaldo(saldo + saldoSum - saldoRest);
+			
 			em.getTransaction().commit();
 		} catch (Exception e) {
 			e.printStackTrace();
